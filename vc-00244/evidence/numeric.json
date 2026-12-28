@@ -1,0 +1,839 @@
+{
+  "status": "PASS",
+  "node": "v26.15.1",
+  "unit": "分",
+  "embeddedInputsMatchFiles": true,
+  "scenes": [
+    {
+      "label": "唯一拆分",
+      "days": 1,
+      "counts": {
+        "auto": 1,
+        "fixed": 0,
+        "later": 0,
+        "open": 0,
+        "free": 0
+      },
+      "ledger": [
+        {
+          "id": "L001",
+          "cents": 10000,
+          "kind": "auto",
+          "options": [
+            "R001+R002"
+          ],
+          "chosen": "R001+R002",
+          "difference": 0
+        }
+      ],
+      "freeIds": [],
+      "exportRows": 1,
+      "ledgerCents": 10000,
+      "bankCents": 10000,
+      "freeCents": 0
+    },
+    {
+      "label": "唯一拆分仅同日",
+      "days": 0,
+      "counts": {
+        "auto": 0,
+        "fixed": 0,
+        "later": 0,
+        "open": 1,
+        "free": 2
+      },
+      "ledger": [
+        {
+          "id": "L001",
+          "cents": 10000,
+          "kind": "open",
+          "options": [],
+          "chosen": null,
+          "difference": null
+        }
+      ],
+      "freeIds": [
+        "R001",
+        "R002"
+      ],
+      "exportRows": 3,
+      "ledgerCents": 10000,
+      "bankCents": 10000,
+      "freeCents": 10000
+    },
+    {
+      "label": "两组同额",
+      "days": 1,
+      "counts": {
+        "auto": 0,
+        "fixed": 0,
+        "later": 1,
+        "open": 0,
+        "free": 4
+      },
+      "ledger": [
+        {
+          "id": "L001",
+          "cents": 10000,
+          "kind": "later",
+          "options": [
+            "R001+R002",
+            "R003+R004"
+          ],
+          "chosen": null,
+          "difference": null
+        }
+      ],
+      "freeIds": [
+        "R001",
+        "R002",
+        "R003",
+        "R004"
+      ],
+      "exportRows": 5,
+      "ledgerCents": 10000,
+      "bankCents": 20000,
+      "freeCents": 20000
+    },
+    {
+      "label": "锁定 30 元与 70 元",
+      "days": 1,
+      "counts": {
+        "auto": 0,
+        "fixed": 1,
+        "later": 0,
+        "open": 0,
+        "free": 2
+      },
+      "ledger": [
+        {
+          "id": "L001",
+          "cents": 10000,
+          "kind": "fixed",
+          "options": [
+            "R003+R004"
+          ],
+          "chosen": "R003+R004",
+          "difference": 0
+        }
+      ],
+      "freeIds": [
+        "R001",
+        "R002"
+      ],
+      "exportRows": 3,
+      "ledgerCents": 10000,
+      "bankCents": 20000,
+      "freeCents": 10000
+    },
+    {
+      "label": "解除锁定",
+      "days": 1,
+      "counts": {
+        "auto": 0,
+        "fixed": 0,
+        "later": 1,
+        "open": 0,
+        "free": 4
+      },
+      "ledger": [
+        {
+          "id": "L001",
+          "cents": 10000,
+          "kind": "later",
+          "options": [
+            "R001+R002",
+            "R003+R004"
+          ],
+          "chosen": null,
+          "difference": null
+        }
+      ],
+      "freeIds": [
+        "R001",
+        "R002",
+        "R003",
+        "R004"
+      ],
+      "exportRows": 5,
+      "ledgerCents": 10000,
+      "bankCents": 20000,
+      "freeCents": 20000
+    },
+    {
+      "label": "争用同一笔",
+      "days": 1,
+      "counts": {
+        "auto": 0,
+        "fixed": 0,
+        "later": 2,
+        "open": 0,
+        "free": 2
+      },
+      "ledger": [
+        {
+          "id": "L001",
+          "cents": 10000,
+          "kind": "later",
+          "options": [
+            "R001+R002"
+          ],
+          "chosen": null,
+          "difference": null
+        },
+        {
+          "id": "L011",
+          "cents": 10000,
+          "kind": "later",
+          "options": [
+            "R001+R002"
+          ],
+          "chosen": null,
+          "difference": null
+        }
+      ],
+      "freeIds": [
+        "R001",
+        "R002"
+      ],
+      "exportRows": 4,
+      "ledgerCents": 20000,
+      "bankCents": 10000,
+      "freeCents": 10000
+    },
+    {
+      "label": "把跨日组合锁给 L011",
+      "days": 1,
+      "counts": {
+        "auto": 0,
+        "fixed": 1,
+        "later": 0,
+        "open": 1,
+        "free": 0
+      },
+      "ledger": [
+        {
+          "id": "L001",
+          "cents": 10000,
+          "kind": "open",
+          "options": [],
+          "chosen": null,
+          "difference": null
+        },
+        {
+          "id": "L011",
+          "cents": 10000,
+          "kind": "fixed",
+          "options": [
+            "R001+R002"
+          ],
+          "chosen": "R001+R002",
+          "difference": 0
+        }
+      ],
+      "freeIds": [],
+      "exportRows": 2,
+      "ledgerCents": 20000,
+      "bankCents": 10000,
+      "freeCents": 0
+    },
+    {
+      "label": "解除 L011 后恢复两条候选",
+      "days": 1,
+      "counts": {
+        "auto": 0,
+        "fixed": 0,
+        "later": 2,
+        "open": 0,
+        "free": 2
+      },
+      "ledger": [
+        {
+          "id": "L001",
+          "cents": 10000,
+          "kind": "later",
+          "options": [
+            "R001+R002"
+          ],
+          "chosen": null,
+          "difference": null
+        },
+        {
+          "id": "L011",
+          "cents": 10000,
+          "kind": "later",
+          "options": [
+            "R001+R002"
+          ],
+          "chosen": null,
+          "difference": null
+        }
+      ],
+      "freeIds": [
+        "R001",
+        "R002"
+      ],
+      "exportRows": 4,
+      "ledgerCents": 20000,
+      "bankCents": 10000,
+      "freeCents": 10000
+    },
+    {
+      "label": "完整样本",
+      "days": 1,
+      "counts": {
+        "auto": 2,
+        "fixed": 0,
+        "later": 3,
+        "open": 0,
+        "free": 13
+      },
+      "ledger": [
+        {
+          "id": "L001",
+          "cents": 10000,
+          "kind": "later",
+          "options": [
+            "R001+R002",
+            "R003+R004"
+          ],
+          "chosen": null,
+          "difference": null
+        },
+        {
+          "id": "L002",
+          "cents": 20000,
+          "kind": "later",
+          "options": [
+            "R005+R006",
+            "R007+R008"
+          ],
+          "chosen": null,
+          "difference": null
+        },
+        {
+          "id": "L003",
+          "cents": 18000,
+          "kind": "later",
+          "options": [
+            "R009+R010",
+            "R011+R012"
+          ],
+          "chosen": null,
+          "difference": null
+        },
+        {
+          "id": "L004",
+          "cents": 8520,
+          "kind": "auto",
+          "options": [
+            "R013"
+          ],
+          "chosen": "R013",
+          "difference": 0
+        },
+        {
+          "id": "L005",
+          "cents": -900,
+          "kind": "auto",
+          "options": [
+            "R014"
+          ],
+          "chosen": "R014",
+          "difference": 0
+        }
+      ],
+      "freeIds": [
+        "R001",
+        "R002",
+        "R003",
+        "R004",
+        "R005",
+        "R006",
+        "R007",
+        "R008",
+        "R009",
+        "R010",
+        "R011",
+        "R012",
+        "R015"
+      ],
+      "exportRows": 18,
+      "ledgerCents": 55620,
+      "bankCents": 104620,
+      "freeCents": 97000
+    },
+    {
+      "label": "完整样本锁定 40 元与 60 元",
+      "days": 1,
+      "counts": {
+        "auto": 2,
+        "fixed": 1,
+        "later": 2,
+        "open": 0,
+        "free": 11
+      },
+      "ledger": [
+        {
+          "id": "L001",
+          "cents": 10000,
+          "kind": "fixed",
+          "options": [
+            "R001+R002"
+          ],
+          "chosen": "R001+R002",
+          "difference": 0
+        },
+        {
+          "id": "L002",
+          "cents": 20000,
+          "kind": "later",
+          "options": [
+            "R005+R006",
+            "R007+R008"
+          ],
+          "chosen": null,
+          "difference": null
+        },
+        {
+          "id": "L003",
+          "cents": 18000,
+          "kind": "later",
+          "options": [
+            "R009+R010",
+            "R011+R012"
+          ],
+          "chosen": null,
+          "difference": null
+        },
+        {
+          "id": "L004",
+          "cents": 8520,
+          "kind": "auto",
+          "options": [
+            "R013"
+          ],
+          "chosen": "R013",
+          "difference": 0
+        },
+        {
+          "id": "L005",
+          "cents": -900,
+          "kind": "auto",
+          "options": [
+            "R014"
+          ],
+          "chosen": "R014",
+          "difference": 0
+        }
+      ],
+      "freeIds": [
+        "R003",
+        "R004",
+        "R005",
+        "R006",
+        "R007",
+        "R008",
+        "R009",
+        "R010",
+        "R011",
+        "R012",
+        "R015"
+      ],
+      "exportRows": 16,
+      "ledgerCents": 55620,
+      "bankCents": 104620,
+      "freeCents": 87000
+    },
+    {
+      "label": "同号优先与整数分 10 + 20",
+      "days": 1,
+      "counts": {
+        "auto": 2,
+        "fixed": 0,
+        "later": 0,
+        "open": 0,
+        "free": 3
+      },
+      "ledger": [
+        {
+          "id": "L001",
+          "cents": 30,
+          "kind": "auto",
+          "options": [
+            "R001"
+          ],
+          "chosen": "R001",
+          "difference": 0
+        },
+        {
+          "id": "L002",
+          "cents": 30,
+          "kind": "auto",
+          "options": [
+            "R003+R004"
+          ],
+          "chosen": "R003+R004",
+          "difference": 0
+        }
+      ],
+      "freeIds": [
+        "R002",
+        "R005",
+        "R006"
+      ],
+      "exportRows": 5,
+      "ledgerCents": 60,
+      "bankCents": 151,
+      "freeCents": 91
+    },
+    {
+      "label": "局部争用也要待确认",
+      "days": 1,
+      "counts": {
+        "auto": 0,
+        "fixed": 0,
+        "later": 2,
+        "open": 0,
+        "free": 5
+      },
+      "ledger": [
+        {
+          "id": "L001",
+          "cents": 100,
+          "kind": "later",
+          "options": [
+            "R001+R002"
+          ],
+          "chosen": null,
+          "difference": null
+        },
+        {
+          "id": "L002",
+          "cents": 130,
+          "kind": "later",
+          "options": [
+            "R001+R003",
+            "R004+R005"
+          ],
+          "chosen": null,
+          "difference": null
+        }
+      ],
+      "freeIds": [
+        "R001",
+        "R002",
+        "R003",
+        "R004",
+        "R005"
+      ],
+      "exportRows": 7,
+      "ledgerCents": 230,
+      "bankCents": 330,
+      "freeCents": 330
+    },
+    {
+      "label": "锁定后剩余整组自动匹配",
+      "days": 1,
+      "counts": {
+        "auto": 1,
+        "fixed": 1,
+        "later": 0,
+        "open": 0,
+        "free": 1
+      },
+      "ledger": [
+        {
+          "id": "L001",
+          "cents": 100,
+          "kind": "fixed",
+          "options": [
+            "R001+R002"
+          ],
+          "chosen": "R001+R002",
+          "difference": 0
+        },
+        {
+          "id": "L002",
+          "cents": 130,
+          "kind": "auto",
+          "options": [
+            "R004+R005"
+          ],
+          "chosen": "R004+R005",
+          "difference": 0
+        }
+      ],
+      "freeIds": [
+        "R003"
+      ],
+      "exportRows": 3,
+      "ledgerCents": 230,
+      "bankCents": 330,
+      "freeCents": 100
+    },
+    {
+      "label": "同号冲正有多解，有号账簿拒绝无号拆分",
+      "days": 1,
+      "counts": {
+        "auto": 0,
+        "fixed": 0,
+        "later": 1,
+        "open": 1,
+        "free": 4
+      },
+      "ledger": [
+        {
+          "id": "L001",
+          "cents": -9,
+          "kind": "later",
+          "options": [
+            "R001",
+            "R002"
+          ],
+          "chosen": null,
+          "difference": null
+        },
+        {
+          "id": "L002",
+          "cents": 9,
+          "kind": "open",
+          "options": [],
+          "chosen": null,
+          "difference": null
+        }
+      ],
+      "freeIds": [
+        "R001",
+        "R002",
+        "R003",
+        "R004"
+      ],
+      "exportRows": 6,
+      "ledgerCents": 0,
+      "bankCents": -9,
+      "freeCents": -9
+    },
+    {
+      "label": "单笔负数锁定",
+      "days": 1,
+      "counts": {
+        "auto": 0,
+        "fixed": 1,
+        "later": 0,
+        "open": 1,
+        "free": 3
+      },
+      "ledger": [
+        {
+          "id": "L001",
+          "cents": -9,
+          "kind": "fixed",
+          "options": [
+            "R002"
+          ],
+          "chosen": "R002",
+          "difference": 0
+        },
+        {
+          "id": "L002",
+          "cents": 9,
+          "kind": "open",
+          "options": [],
+          "chosen": null,
+          "difference": null
+        }
+      ],
+      "freeIds": [
+        "R001",
+        "R003",
+        "R004"
+      ],
+      "exportRows": 5,
+      "ledgerCents": 0,
+      "bankCents": -9,
+      "freeCents": 0
+    },
+    {
+      "label": "跨年相差两天，默认排除",
+      "days": 1,
+      "counts": {
+        "auto": 0,
+        "fixed": 0,
+        "later": 0,
+        "open": 1,
+        "free": 2
+      },
+      "ledger": [
+        {
+          "id": "L001",
+          "cents": -1,
+          "kind": "open",
+          "options": [],
+          "chosen": null,
+          "difference": null
+        }
+      ],
+      "freeIds": [
+        "R001",
+        "R002"
+      ],
+      "exportRows": 3,
+      "ledgerCents": -1,
+      "bankCents": 0,
+      "freeCents": 0
+    },
+    {
+      "label": "跨年相差两天，扩大窗口后匹配",
+      "days": 2,
+      "counts": {
+        "auto": 1,
+        "fixed": 0,
+        "later": 0,
+        "open": 0,
+        "free": 1
+      },
+      "ledger": [
+        {
+          "id": "L001",
+          "cents": -1,
+          "kind": "auto",
+          "options": [
+            "R001"
+          ],
+          "chosen": "R001",
+          "difference": 0
+        }
+      ],
+      "freeIds": [
+        "R002"
+      ],
+      "exportRows": 2,
+      "ledgerCents": -1,
+      "bankCents": 0,
+      "freeCents": 1
+    }
+  ],
+  "rejected": [
+    "拒绝无效组合",
+    "已锁定时拒绝直接换组",
+    "拒绝重复占用",
+    "拒绝缩小日期窗口造成的冲突",
+    "拒绝冲突的锁定集合",
+    "公历年超出下限",
+    "不合法的公历日",
+    "无效月份",
+    "已有编号冲突",
+    "本批内同号冲突",
+    "负数普通入账",
+    "正数冲正",
+    "无号冲正",
+    "零分",
+    "超八位整数",
+    "小数分",
+    "金额前导零",
+    "金额显式加号",
+    "类型尾随空格",
+    "字段含引号",
+    "文件中间空行",
+    "科学记数法",
+    "账簿侧编号混入",
+    "模拟编号格式错误",
+    "交易号含公式",
+    "多余列",
+    "未知类型",
+    "列名错误",
+    "缺少数据行",
+    "文件超过 40000 字节",
+    "L 侧第 65 条",
+    "R 侧第 65 条",
+    "conflict-right.csv 整批拒绝",
+    "bad-header-right.csv 整批拒绝",
+    "bad-amount-right.csv 整批拒绝"
+  ],
+  "boundary": {
+    "large": {
+      "auto": 64,
+      "totalCents": 6399999936
+    },
+    "empty": {
+      "clearedRows": 0,
+      "onlyLeftOpen": 5,
+      "onlyRightFree": 15
+    },
+    "dense": {
+      "candidates": 2016,
+      "locked": "R063+R064",
+      "free": 62
+    }
+  },
+  "generated": {
+    "seed": 930325,
+    "algorithm": "xorshift32",
+    "unreferenced": {
+      "trials": 2400,
+      "dateWindows": [
+        735,
+        806,
+        859
+      ],
+      "ledgerRows": 9490,
+      "bankRows": 15522,
+      "auto": 531,
+      "later": 1362,
+      "open": 7597,
+      "manuallyLocked": 649,
+      "restored": 649,
+      "reordered": 300
+    },
+    "mixed": {
+      "trials": 1200,
+      "dateWindows": [
+        388,
+        435,
+        377
+      ],
+      "ledgerRows": 4802,
+      "bankRows": 7721,
+      "auto": 346,
+      "later": 67,
+      "open": 4389,
+      "manuallyLocked": 50,
+      "restored": 50,
+      "reordered": 150
+    }
+  },
+  "fullSampleAfterLock": [
+    "ledger_id,bank_ids,method,ledger_cents,matched_cents,difference_cents,alternatives",
+    "L001,R001+R002,fixed,10000,10000,0,1",
+    "L002,,later,20000,,,2",
+    "L003,,later,18000,,,2",
+    "L004,R013,exact,8520,8520,0,1",
+    "L005,R014,exact,-900,-900,0,1",
+    ",R003,free,,3000,,",
+    ",R004,free,,7000,,",
+    ",R005,free,,8000,,",
+    ",R006,free,,12000,,",
+    ",R007,free,,9000,,",
+    ",R008,free,,11000,,",
+    ",R009,free,,6500,,",
+    ",R010,free,,11500,,",
+    ",R011,free,,7500,,",
+    ",R012,free,,10500,,",
+    ",R015,free,,1000,,"
+  ],
+  "imports": {
+    "skippedLedger": 5,
+    "skippedBank": 15,
+    "addedWithinBatch": 1,
+    "skippedWithinBatch": 1
+  },
+  "fixtures": {
+    "extra-right.csv": "等同两组同额",
+    "claim-left.csv": "等同争用同一笔",
+    "repeat-right.csv": "新增 1 行并跳过 1 行",
+    "conflict-right.csv": "回滚",
+    "bad-amount-right.csv": "回滚",
+    "bad-header-right.csv": "回滚"
+  }
+}

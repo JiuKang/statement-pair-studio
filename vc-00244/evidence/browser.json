@@ -1,0 +1,6211 @@
+{
+  "passed": true,
+  "browser": "Chrome 159.0.8154.113",
+  "playwright": "1.62.1",
+  "htmlSha256": "21a6a73d525b1e8ae0941c9a556867b904414a1aa752e4fad626aea51bf2de01",
+  "isolation": "file URL, fresh offline context per viewport, service workers blocked",
+  "input": {
+    "keyboard": "Tab + Enter/Space on buttons, Tab + selectOption on date select",
+    "mouse": "click, selectOption on date select",
+    "touch": "Chrome touch emulation, tap, selectOption on date select"
+  },
+  "countOrder": [
+    "auto",
+    "fixed",
+    "later",
+    "open",
+    "loose"
+  ],
+  "recordCount": 96,
+  "downloadCount": 54,
+  "runs": [
+    {
+      "width": 1440,
+      "height": 960,
+      "mode": "keyboard",
+      "tabPresses": 186,
+      "actions": 24,
+      "records": [
+        {
+          "step": "initial",
+          "expected": "initial",
+          "counts": [
+            0,
+            0,
+            1,
+            0,
+            4
+          ],
+          "days": "1",
+          "undo": false,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002",
+                "R003",
+                "R004"
+              ],
+              "picks": [
+                "R001+R002",
+                "R003+R004"
+              ],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002",
+            "R003",
+            "R004"
+          ],
+          "freeCents": 20000,
+          "zeroes": [],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 2,
+          "maxEndpointErrorPx": 0,
+          "width": 1440,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "screenshot": "desktop-initial.png",
+          "csv": {
+            "rowCount": 5,
+            "accountLines": [
+              "L001,,later,10000,,,2"
+            ],
+            "sha256": "c864e48ac9508b57ff0a296b55bded83af1de2ddf48088df505dc6c28481c817"
+          }
+        },
+        {
+          "step": "locked",
+          "expected": "locked",
+          "counts": [
+            0,
+            1,
+            0,
+            0,
+            2
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "fixed",
+              "bank": [
+                "R003",
+                "R004"
+              ],
+              "picks": [],
+              "releases": 1
+            }
+          ],
+          "free": [
+            "R001",
+            "R002"
+          ],
+          "freeCents": 10000,
+          "zeroes": [
+            "L001"
+          ],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 1440,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "screenshot": "desktop-locked.png",
+          "csv": {
+            "rowCount": 3,
+            "accountLines": [
+              "L001,R003+R004,fixed,10000,10000,0,1"
+            ],
+            "sha256": "c5f99d236521e6943944d8375674cf44db3ff3e469893f069109d144919f13f4"
+          }
+        },
+        {
+          "step": "released",
+          "expected": "initial",
+          "counts": [
+            0,
+            0,
+            1,
+            0,
+            4
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002",
+                "R003",
+                "R004"
+              ],
+              "picks": [
+                "R001+R002",
+                "R003+R004"
+              ],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002",
+            "R003",
+            "R004"
+          ],
+          "freeCents": 20000,
+          "zeroes": [],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 2,
+          "maxEndpointErrorPx": 0,
+          "width": 1440,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "screenshot": "desktop-released.png",
+          "csv": {
+            "rowCount": 5,
+            "accountLines": [
+              "L001,,later,10000,,,2"
+            ],
+            "sha256": "c864e48ac9508b57ff0a296b55bded83af1de2ddf48088df505dc6c28481c817"
+          }
+        },
+        {
+          "step": "undo-release",
+          "expected": "locked",
+          "counts": [
+            0,
+            1,
+            0,
+            0,
+            2
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": true,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "fixed",
+              "bank": [
+                "R003",
+                "R004"
+              ],
+              "picks": [],
+              "releases": 1
+            }
+          ],
+          "free": [
+            "R001",
+            "R002"
+          ],
+          "freeCents": 10000,
+          "zeroes": [
+            "L001"
+          ],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 1440,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        },
+        {
+          "step": "redo-release",
+          "expected": "initial",
+          "counts": [
+            0,
+            0,
+            1,
+            0,
+            4
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002",
+                "R003",
+                "R004"
+              ],
+              "picks": [
+                "R001+R002",
+                "R003+R004"
+              ],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002",
+            "R003",
+            "R004"
+          ],
+          "freeCents": 20000,
+          "zeroes": [],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 2,
+          "maxEndpointErrorPx": 0,
+          "width": 1440,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        },
+        {
+          "step": "unique",
+          "expected": "unique",
+          "counts": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "split",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [],
+              "releases": 0
+            }
+          ],
+          "free": [],
+          "freeCents": 0,
+          "zeroes": [
+            "L001"
+          ],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 1440,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 1,
+            "accountLines": [
+              "L001,R001+R002,split,10000,10000,0,1"
+            ],
+            "sha256": "89a94a7fc9c3be79e73d5fc84225e98abf4e2c9b6910ca6d028e2b9ee3441c75"
+          }
+        },
+        {
+          "step": "same-day",
+          "expected": "sameDay",
+          "counts": [
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "days": "0",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "open",
+              "bank": [],
+              "picks": [],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002"
+          ],
+          "freeCents": 10000,
+          "zeroes": [],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 0,
+          "maxEndpointErrorPx": 0,
+          "width": 1440,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        },
+        {
+          "step": "restore-date",
+          "expected": "unique",
+          "counts": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": true,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "split",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [],
+              "releases": 0
+            }
+          ],
+          "free": [],
+          "freeCents": 0,
+          "zeroes": [
+            "L001"
+          ],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 1440,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        },
+        {
+          "step": "contested",
+          "expected": "contested",
+          "counts": [
+            0,
+            0,
+            2,
+            0,
+            2
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [
+                "R001+R002"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L011",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [
+                "R001+R002"
+              ],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002"
+          ],
+          "freeCents": 10000,
+          "zeroes": [],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 2,
+          "maxEndpointErrorPx": 0,
+          "width": 1440,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "screenshot": "desktop-contested.png",
+          "csv": {
+            "rowCount": 4,
+            "accountLines": [
+              "L001,,later,10000,,,1",
+              "L011,,later,10000,,,1"
+            ],
+            "sha256": "7c8dff2fbf1a03933ab55daa9f1f237c146e9d0b3504de4e72e6b5925b71f3f3"
+          }
+        },
+        {
+          "step": "claimed",
+          "expected": "claimed",
+          "counts": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "open",
+              "bank": [],
+              "picks": [],
+              "releases": 0
+            },
+            {
+              "id": "L011",
+              "cents": 10000,
+              "method": "fixed",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [],
+              "releases": 1
+            }
+          ],
+          "free": [],
+          "freeCents": 0,
+          "zeroes": [
+            "L011"
+          ],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 1440,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        },
+        {
+          "step": "conflict",
+          "expected": "claimed",
+          "counts": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "open",
+              "bank": [],
+              "picks": [],
+              "releases": 0
+            },
+            {
+              "id": "L011",
+              "cents": 10000,
+              "method": "fixed",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [],
+              "releases": 1
+            }
+          ],
+          "free": [],
+          "freeCents": 0,
+          "zeroes": [
+            "L011"
+          ],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 1440,
+          "overflow": 0,
+          "offline": true,
+          "conflict": true,
+          "screenshot": "desktop-conflict.png",
+          "csv": {
+            "rowCount": 2,
+            "accountLines": [
+              "L001,,open,10000,,,0",
+              "L011,R001+R002,fixed,10000,10000,0,1"
+            ],
+            "sha256": "245a3eb212403a9b00df4ea481522747caf0567aab8d0a594496b895bf57a2bc"
+          }
+        },
+        {
+          "step": "undo-claim",
+          "expected": "contested",
+          "counts": [
+            0,
+            0,
+            2,
+            0,
+            2
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": true,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [
+                "R001+R002"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L011",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [
+                "R001+R002"
+              ],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002"
+          ],
+          "freeCents": 10000,
+          "zeroes": [],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 2,
+          "maxEndpointErrorPx": 0,
+          "width": 1440,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 4,
+            "accountLines": [
+              "L001,,later,10000,,,1",
+              "L011,,later,10000,,,1"
+            ],
+            "sha256": "7c8dff2fbf1a03933ab55daa9f1f237c146e9d0b3504de4e72e6b5925b71f3f3"
+          }
+        },
+        {
+          "step": "complete",
+          "expected": "complete",
+          "counts": [
+            2,
+            0,
+            3,
+            0,
+            13
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002",
+                "R003",
+                "R004"
+              ],
+              "picks": [
+                "R001+R002",
+                "R003+R004"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L002",
+              "cents": 20000,
+              "method": "later",
+              "bank": [
+                "R005",
+                "R006",
+                "R007",
+                "R008"
+              ],
+              "picks": [
+                "R005+R006",
+                "R007+R008"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L003",
+              "cents": 18000,
+              "method": "later",
+              "bank": [
+                "R009",
+                "R010",
+                "R011",
+                "R012"
+              ],
+              "picks": [
+                "R009+R010",
+                "R011+R012"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L004",
+              "cents": 8520,
+              "method": "exact",
+              "bank": [
+                "R013"
+              ],
+              "picks": [],
+              "releases": 0
+            },
+            {
+              "id": "L005",
+              "cents": -900,
+              "method": "exact",
+              "bank": [
+                "R014"
+              ],
+              "picks": [],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002",
+            "R003",
+            "R004",
+            "R005",
+            "R006",
+            "R007",
+            "R008",
+            "R009",
+            "R010",
+            "R011",
+            "R012",
+            "R015"
+          ],
+          "freeCents": 97000,
+          "zeroes": [
+            "L004",
+            "L005"
+          ],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 8,
+          "maxEndpointErrorPx": 0,
+          "width": 1440,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "screenshot": "desktop-complete.png",
+          "csv": {
+            "rowCount": 18,
+            "accountLines": [
+              "L001,,later,10000,,,2",
+              "L002,,later,20000,,,2",
+              "L003,,later,18000,,,2",
+              "L004,R013,exact,8520,8520,0,1",
+              "L005,R014,exact,-900,-900,0,1"
+            ],
+            "sha256": "b9786889e6696a0bd97e58a51cbc0d9d099c5e179be0fd02d8b3c0d0ba02a0e8"
+          }
+        },
+        {
+          "step": "reviewed",
+          "expected": "reviewed",
+          "counts": [
+            2,
+            1,
+            2,
+            0,
+            11
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "fixed",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [],
+              "releases": 1
+            },
+            {
+              "id": "L002",
+              "cents": 20000,
+              "method": "later",
+              "bank": [
+                "R005",
+                "R006",
+                "R007",
+                "R008"
+              ],
+              "picks": [
+                "R005+R006",
+                "R007+R008"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L003",
+              "cents": 18000,
+              "method": "later",
+              "bank": [
+                "R009",
+                "R010",
+                "R011",
+                "R012"
+              ],
+              "picks": [
+                "R009+R010",
+                "R011+R012"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L004",
+              "cents": 8520,
+              "method": "exact",
+              "bank": [
+                "R013"
+              ],
+              "picks": [],
+              "releases": 0
+            },
+            {
+              "id": "L005",
+              "cents": -900,
+              "method": "exact",
+              "bank": [
+                "R014"
+              ],
+              "picks": [],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R003",
+            "R004",
+            "R005",
+            "R006",
+            "R007",
+            "R008",
+            "R009",
+            "R010",
+            "R011",
+            "R012",
+            "R015"
+          ],
+          "freeCents": 87000,
+          "zeroes": [
+            "L001",
+            "L004",
+            "L005"
+          ],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 7,
+          "maxEndpointErrorPx": 0,
+          "width": 1440,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 16,
+            "accountLines": [
+              "L001,R001+R002,fixed,10000,10000,0,1",
+              "L002,,later,20000,,,2",
+              "L003,,later,18000,,,2",
+              "L004,R013,exact,8520,8520,0,1",
+              "L005,R014,exact,-900,-900,0,1"
+            ],
+            "sha256": "caa18b555565ee5c581731ea069246a9fe89476bcadab08122beee277f2c0e57"
+          }
+        },
+        {
+          "step": "reset",
+          "expected": "initial",
+          "counts": [
+            0,
+            0,
+            1,
+            0,
+            4
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002",
+                "R003",
+                "R004"
+              ],
+              "picks": [
+                "R001+R002",
+                "R003+R004"
+              ],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002",
+            "R003",
+            "R004"
+          ],
+          "freeCents": 20000,
+          "zeroes": [],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 2,
+          "maxEndpointErrorPx": 0,
+          "width": 1440,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        },
+        {
+          "step": "undo-reset",
+          "expected": "reviewed",
+          "counts": [
+            2,
+            1,
+            2,
+            0,
+            11
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": true,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "fixed",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [],
+              "releases": 1
+            },
+            {
+              "id": "L002",
+              "cents": 20000,
+              "method": "later",
+              "bank": [
+                "R005",
+                "R006",
+                "R007",
+                "R008"
+              ],
+              "picks": [
+                "R005+R006",
+                "R007+R008"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L003",
+              "cents": 18000,
+              "method": "later",
+              "bank": [
+                "R009",
+                "R010",
+                "R011",
+                "R012"
+              ],
+              "picks": [
+                "R009+R010",
+                "R011+R012"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L004",
+              "cents": 8520,
+              "method": "exact",
+              "bank": [
+                "R013"
+              ],
+              "picks": [],
+              "releases": 0
+            },
+            {
+              "id": "L005",
+              "cents": -900,
+              "method": "exact",
+              "bank": [
+                "R014"
+              ],
+              "picks": [],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R003",
+            "R004",
+            "R005",
+            "R006",
+            "R007",
+            "R008",
+            "R009",
+            "R010",
+            "R011",
+            "R012",
+            "R015"
+          ],
+          "freeCents": 87000,
+          "zeroes": [
+            "L001",
+            "L004",
+            "L005"
+          ],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 7,
+          "maxEndpointErrorPx": 0,
+          "width": 1440,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "mode": "mouse",
+      "tabPresses": 0,
+      "actions": 24,
+      "records": [
+        {
+          "step": "initial",
+          "expected": "initial",
+          "counts": [
+            0,
+            0,
+            1,
+            0,
+            4
+          ],
+          "days": "1",
+          "undo": false,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002",
+                "R003",
+                "R004"
+              ],
+              "picks": [
+                "R001+R002",
+                "R003+R004"
+              ],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002",
+            "R003",
+            "R004"
+          ],
+          "freeCents": 20000,
+          "zeroes": [],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 2,
+          "maxEndpointErrorPx": 0,
+          "width": 1280,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 5,
+            "accountLines": [
+              "L001,,later,10000,,,2"
+            ],
+            "sha256": "c864e48ac9508b57ff0a296b55bded83af1de2ddf48088df505dc6c28481c817"
+          }
+        },
+        {
+          "step": "locked",
+          "expected": "locked",
+          "counts": [
+            0,
+            1,
+            0,
+            0,
+            2
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "fixed",
+              "bank": [
+                "R003",
+                "R004"
+              ],
+              "picks": [],
+              "releases": 1
+            }
+          ],
+          "free": [
+            "R001",
+            "R002"
+          ],
+          "freeCents": 10000,
+          "zeroes": [
+            "L001"
+          ],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 1280,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 3,
+            "accountLines": [
+              "L001,R003+R004,fixed,10000,10000,0,1"
+            ],
+            "sha256": "c5f99d236521e6943944d8375674cf44db3ff3e469893f069109d144919f13f4"
+          }
+        },
+        {
+          "step": "released",
+          "expected": "initial",
+          "counts": [
+            0,
+            0,
+            1,
+            0,
+            4
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002",
+                "R003",
+                "R004"
+              ],
+              "picks": [
+                "R001+R002",
+                "R003+R004"
+              ],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002",
+            "R003",
+            "R004"
+          ],
+          "freeCents": 20000,
+          "zeroes": [],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 2,
+          "maxEndpointErrorPx": 0,
+          "width": 1280,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 5,
+            "accountLines": [
+              "L001,,later,10000,,,2"
+            ],
+            "sha256": "c864e48ac9508b57ff0a296b55bded83af1de2ddf48088df505dc6c28481c817"
+          }
+        },
+        {
+          "step": "undo-release",
+          "expected": "locked",
+          "counts": [
+            0,
+            1,
+            0,
+            0,
+            2
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": true,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "fixed",
+              "bank": [
+                "R003",
+                "R004"
+              ],
+              "picks": [],
+              "releases": 1
+            }
+          ],
+          "free": [
+            "R001",
+            "R002"
+          ],
+          "freeCents": 10000,
+          "zeroes": [
+            "L001"
+          ],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 1280,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        },
+        {
+          "step": "redo-release",
+          "expected": "initial",
+          "counts": [
+            0,
+            0,
+            1,
+            0,
+            4
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002",
+                "R003",
+                "R004"
+              ],
+              "picks": [
+                "R001+R002",
+                "R003+R004"
+              ],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002",
+            "R003",
+            "R004"
+          ],
+          "freeCents": 20000,
+          "zeroes": [],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 2,
+          "maxEndpointErrorPx": 0,
+          "width": 1280,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        },
+        {
+          "step": "unique",
+          "expected": "unique",
+          "counts": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "split",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [],
+              "releases": 0
+            }
+          ],
+          "free": [],
+          "freeCents": 0,
+          "zeroes": [
+            "L001"
+          ],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 1280,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 1,
+            "accountLines": [
+              "L001,R001+R002,split,10000,10000,0,1"
+            ],
+            "sha256": "89a94a7fc9c3be79e73d5fc84225e98abf4e2c9b6910ca6d028e2b9ee3441c75"
+          }
+        },
+        {
+          "step": "same-day",
+          "expected": "sameDay",
+          "counts": [
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "days": "0",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "open",
+              "bank": [],
+              "picks": [],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002"
+          ],
+          "freeCents": 10000,
+          "zeroes": [],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 0,
+          "maxEndpointErrorPx": 0,
+          "width": 1280,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        },
+        {
+          "step": "restore-date",
+          "expected": "unique",
+          "counts": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": true,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "split",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [],
+              "releases": 0
+            }
+          ],
+          "free": [],
+          "freeCents": 0,
+          "zeroes": [
+            "L001"
+          ],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 1280,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        },
+        {
+          "step": "contested",
+          "expected": "contested",
+          "counts": [
+            0,
+            0,
+            2,
+            0,
+            2
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [
+                "R001+R002"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L011",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [
+                "R001+R002"
+              ],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002"
+          ],
+          "freeCents": 10000,
+          "zeroes": [],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 2,
+          "maxEndpointErrorPx": 0,
+          "width": 1280,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 4,
+            "accountLines": [
+              "L001,,later,10000,,,1",
+              "L011,,later,10000,,,1"
+            ],
+            "sha256": "7c8dff2fbf1a03933ab55daa9f1f237c146e9d0b3504de4e72e6b5925b71f3f3"
+          }
+        },
+        {
+          "step": "claimed",
+          "expected": "claimed",
+          "counts": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "open",
+              "bank": [],
+              "picks": [],
+              "releases": 0
+            },
+            {
+              "id": "L011",
+              "cents": 10000,
+              "method": "fixed",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [],
+              "releases": 1
+            }
+          ],
+          "free": [],
+          "freeCents": 0,
+          "zeroes": [
+            "L011"
+          ],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 1280,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        },
+        {
+          "step": "conflict",
+          "expected": "claimed",
+          "counts": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "open",
+              "bank": [],
+              "picks": [],
+              "releases": 0
+            },
+            {
+              "id": "L011",
+              "cents": 10000,
+              "method": "fixed",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [],
+              "releases": 1
+            }
+          ],
+          "free": [],
+          "freeCents": 0,
+          "zeroes": [
+            "L011"
+          ],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 1280,
+          "overflow": 0,
+          "offline": true,
+          "conflict": true,
+          "csv": {
+            "rowCount": 2,
+            "accountLines": [
+              "L001,,open,10000,,,0",
+              "L011,R001+R002,fixed,10000,10000,0,1"
+            ],
+            "sha256": "245a3eb212403a9b00df4ea481522747caf0567aab8d0a594496b895bf57a2bc"
+          }
+        },
+        {
+          "step": "undo-claim",
+          "expected": "contested",
+          "counts": [
+            0,
+            0,
+            2,
+            0,
+            2
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": true,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [
+                "R001+R002"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L011",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [
+                "R001+R002"
+              ],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002"
+          ],
+          "freeCents": 10000,
+          "zeroes": [],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 2,
+          "maxEndpointErrorPx": 0,
+          "width": 1280,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 4,
+            "accountLines": [
+              "L001,,later,10000,,,1",
+              "L011,,later,10000,,,1"
+            ],
+            "sha256": "7c8dff2fbf1a03933ab55daa9f1f237c146e9d0b3504de4e72e6b5925b71f3f3"
+          }
+        },
+        {
+          "step": "complete",
+          "expected": "complete",
+          "counts": [
+            2,
+            0,
+            3,
+            0,
+            13
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002",
+                "R003",
+                "R004"
+              ],
+              "picks": [
+                "R001+R002",
+                "R003+R004"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L002",
+              "cents": 20000,
+              "method": "later",
+              "bank": [
+                "R005",
+                "R006",
+                "R007",
+                "R008"
+              ],
+              "picks": [
+                "R005+R006",
+                "R007+R008"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L003",
+              "cents": 18000,
+              "method": "later",
+              "bank": [
+                "R009",
+                "R010",
+                "R011",
+                "R012"
+              ],
+              "picks": [
+                "R009+R010",
+                "R011+R012"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L004",
+              "cents": 8520,
+              "method": "exact",
+              "bank": [
+                "R013"
+              ],
+              "picks": [],
+              "releases": 0
+            },
+            {
+              "id": "L005",
+              "cents": -900,
+              "method": "exact",
+              "bank": [
+                "R014"
+              ],
+              "picks": [],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002",
+            "R003",
+            "R004",
+            "R005",
+            "R006",
+            "R007",
+            "R008",
+            "R009",
+            "R010",
+            "R011",
+            "R012",
+            "R015"
+          ],
+          "freeCents": 97000,
+          "zeroes": [
+            "L004",
+            "L005"
+          ],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 8,
+          "maxEndpointErrorPx": 0,
+          "width": 1280,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 18,
+            "accountLines": [
+              "L001,,later,10000,,,2",
+              "L002,,later,20000,,,2",
+              "L003,,later,18000,,,2",
+              "L004,R013,exact,8520,8520,0,1",
+              "L005,R014,exact,-900,-900,0,1"
+            ],
+            "sha256": "b9786889e6696a0bd97e58a51cbc0d9d099c5e179be0fd02d8b3c0d0ba02a0e8"
+          }
+        },
+        {
+          "step": "reviewed",
+          "expected": "reviewed",
+          "counts": [
+            2,
+            1,
+            2,
+            0,
+            11
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "fixed",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [],
+              "releases": 1
+            },
+            {
+              "id": "L002",
+              "cents": 20000,
+              "method": "later",
+              "bank": [
+                "R005",
+                "R006",
+                "R007",
+                "R008"
+              ],
+              "picks": [
+                "R005+R006",
+                "R007+R008"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L003",
+              "cents": 18000,
+              "method": "later",
+              "bank": [
+                "R009",
+                "R010",
+                "R011",
+                "R012"
+              ],
+              "picks": [
+                "R009+R010",
+                "R011+R012"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L004",
+              "cents": 8520,
+              "method": "exact",
+              "bank": [
+                "R013"
+              ],
+              "picks": [],
+              "releases": 0
+            },
+            {
+              "id": "L005",
+              "cents": -900,
+              "method": "exact",
+              "bank": [
+                "R014"
+              ],
+              "picks": [],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R003",
+            "R004",
+            "R005",
+            "R006",
+            "R007",
+            "R008",
+            "R009",
+            "R010",
+            "R011",
+            "R012",
+            "R015"
+          ],
+          "freeCents": 87000,
+          "zeroes": [
+            "L001",
+            "L004",
+            "L005"
+          ],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 7,
+          "maxEndpointErrorPx": 0,
+          "width": 1280,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 16,
+            "accountLines": [
+              "L001,R001+R002,fixed,10000,10000,0,1",
+              "L002,,later,20000,,,2",
+              "L003,,later,18000,,,2",
+              "L004,R013,exact,8520,8520,0,1",
+              "L005,R014,exact,-900,-900,0,1"
+            ],
+            "sha256": "caa18b555565ee5c581731ea069246a9fe89476bcadab08122beee277f2c0e57"
+          }
+        },
+        {
+          "step": "reset",
+          "expected": "initial",
+          "counts": [
+            0,
+            0,
+            1,
+            0,
+            4
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002",
+                "R003",
+                "R004"
+              ],
+              "picks": [
+                "R001+R002",
+                "R003+R004"
+              ],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002",
+            "R003",
+            "R004"
+          ],
+          "freeCents": 20000,
+          "zeroes": [],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 2,
+          "maxEndpointErrorPx": 0,
+          "width": 1280,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        },
+        {
+          "step": "undo-reset",
+          "expected": "reviewed",
+          "counts": [
+            2,
+            1,
+            2,
+            0,
+            11
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": true,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "fixed",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [],
+              "releases": 1
+            },
+            {
+              "id": "L002",
+              "cents": 20000,
+              "method": "later",
+              "bank": [
+                "R005",
+                "R006",
+                "R007",
+                "R008"
+              ],
+              "picks": [
+                "R005+R006",
+                "R007+R008"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L003",
+              "cents": 18000,
+              "method": "later",
+              "bank": [
+                "R009",
+                "R010",
+                "R011",
+                "R012"
+              ],
+              "picks": [
+                "R009+R010",
+                "R011+R012"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L004",
+              "cents": 8520,
+              "method": "exact",
+              "bank": [
+                "R013"
+              ],
+              "picks": [],
+              "releases": 0
+            },
+            {
+              "id": "L005",
+              "cents": -900,
+              "method": "exact",
+              "bank": [
+                "R014"
+              ],
+              "picks": [],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R003",
+            "R004",
+            "R005",
+            "R006",
+            "R007",
+            "R008",
+            "R009",
+            "R010",
+            "R011",
+            "R012",
+            "R015"
+          ],
+          "freeCents": 87000,
+          "zeroes": [
+            "L001",
+            "L004",
+            "L005"
+          ],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 7,
+          "maxEndpointErrorPx": 0,
+          "width": 1280,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "width": 900,
+      "height": 800,
+      "mode": "mouse",
+      "tabPresses": 0,
+      "actions": 24,
+      "records": [
+        {
+          "step": "initial",
+          "expected": "initial",
+          "counts": [
+            0,
+            0,
+            1,
+            0,
+            4
+          ],
+          "days": "1",
+          "undo": false,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002",
+                "R003",
+                "R004"
+              ],
+              "picks": [
+                "R001+R002",
+                "R003+R004"
+              ],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002",
+            "R003",
+            "R004"
+          ],
+          "freeCents": 20000,
+          "zeroes": [],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 2,
+          "maxEndpointErrorPx": 0,
+          "width": 900,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 5,
+            "accountLines": [
+              "L001,,later,10000,,,2"
+            ],
+            "sha256": "c864e48ac9508b57ff0a296b55bded83af1de2ddf48088df505dc6c28481c817"
+          }
+        },
+        {
+          "step": "locked",
+          "expected": "locked",
+          "counts": [
+            0,
+            1,
+            0,
+            0,
+            2
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "fixed",
+              "bank": [
+                "R003",
+                "R004"
+              ],
+              "picks": [],
+              "releases": 1
+            }
+          ],
+          "free": [
+            "R001",
+            "R002"
+          ],
+          "freeCents": 10000,
+          "zeroes": [
+            "L001"
+          ],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 900,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 3,
+            "accountLines": [
+              "L001,R003+R004,fixed,10000,10000,0,1"
+            ],
+            "sha256": "c5f99d236521e6943944d8375674cf44db3ff3e469893f069109d144919f13f4"
+          }
+        },
+        {
+          "step": "released",
+          "expected": "initial",
+          "counts": [
+            0,
+            0,
+            1,
+            0,
+            4
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002",
+                "R003",
+                "R004"
+              ],
+              "picks": [
+                "R001+R002",
+                "R003+R004"
+              ],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002",
+            "R003",
+            "R004"
+          ],
+          "freeCents": 20000,
+          "zeroes": [],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 2,
+          "maxEndpointErrorPx": 0,
+          "width": 900,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 5,
+            "accountLines": [
+              "L001,,later,10000,,,2"
+            ],
+            "sha256": "c864e48ac9508b57ff0a296b55bded83af1de2ddf48088df505dc6c28481c817"
+          }
+        },
+        {
+          "step": "undo-release",
+          "expected": "locked",
+          "counts": [
+            0,
+            1,
+            0,
+            0,
+            2
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": true,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "fixed",
+              "bank": [
+                "R003",
+                "R004"
+              ],
+              "picks": [],
+              "releases": 1
+            }
+          ],
+          "free": [
+            "R001",
+            "R002"
+          ],
+          "freeCents": 10000,
+          "zeroes": [
+            "L001"
+          ],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 900,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        },
+        {
+          "step": "redo-release",
+          "expected": "initial",
+          "counts": [
+            0,
+            0,
+            1,
+            0,
+            4
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002",
+                "R003",
+                "R004"
+              ],
+              "picks": [
+                "R001+R002",
+                "R003+R004"
+              ],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002",
+            "R003",
+            "R004"
+          ],
+          "freeCents": 20000,
+          "zeroes": [],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 2,
+          "maxEndpointErrorPx": 0,
+          "width": 900,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        },
+        {
+          "step": "unique",
+          "expected": "unique",
+          "counts": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "split",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [],
+              "releases": 0
+            }
+          ],
+          "free": [],
+          "freeCents": 0,
+          "zeroes": [
+            "L001"
+          ],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 900,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 1,
+            "accountLines": [
+              "L001,R001+R002,split,10000,10000,0,1"
+            ],
+            "sha256": "89a94a7fc9c3be79e73d5fc84225e98abf4e2c9b6910ca6d028e2b9ee3441c75"
+          }
+        },
+        {
+          "step": "same-day",
+          "expected": "sameDay",
+          "counts": [
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "days": "0",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "open",
+              "bank": [],
+              "picks": [],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002"
+          ],
+          "freeCents": 10000,
+          "zeroes": [],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 0,
+          "maxEndpointErrorPx": 0,
+          "width": 900,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        },
+        {
+          "step": "restore-date",
+          "expected": "unique",
+          "counts": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": true,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "split",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [],
+              "releases": 0
+            }
+          ],
+          "free": [],
+          "freeCents": 0,
+          "zeroes": [
+            "L001"
+          ],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 900,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        },
+        {
+          "step": "contested",
+          "expected": "contested",
+          "counts": [
+            0,
+            0,
+            2,
+            0,
+            2
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [
+                "R001+R002"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L011",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [
+                "R001+R002"
+              ],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002"
+          ],
+          "freeCents": 10000,
+          "zeroes": [],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 2,
+          "maxEndpointErrorPx": 0,
+          "width": 900,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 4,
+            "accountLines": [
+              "L001,,later,10000,,,1",
+              "L011,,later,10000,,,1"
+            ],
+            "sha256": "7c8dff2fbf1a03933ab55daa9f1f237c146e9d0b3504de4e72e6b5925b71f3f3"
+          }
+        },
+        {
+          "step": "claimed",
+          "expected": "claimed",
+          "counts": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "open",
+              "bank": [],
+              "picks": [],
+              "releases": 0
+            },
+            {
+              "id": "L011",
+              "cents": 10000,
+              "method": "fixed",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [],
+              "releases": 1
+            }
+          ],
+          "free": [],
+          "freeCents": 0,
+          "zeroes": [
+            "L011"
+          ],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 900,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        },
+        {
+          "step": "conflict",
+          "expected": "claimed",
+          "counts": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "open",
+              "bank": [],
+              "picks": [],
+              "releases": 0
+            },
+            {
+              "id": "L011",
+              "cents": 10000,
+              "method": "fixed",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [],
+              "releases": 1
+            }
+          ],
+          "free": [],
+          "freeCents": 0,
+          "zeroes": [
+            "L011"
+          ],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 900,
+          "overflow": 0,
+          "offline": true,
+          "conflict": true,
+          "csv": {
+            "rowCount": 2,
+            "accountLines": [
+              "L001,,open,10000,,,0",
+              "L011,R001+R002,fixed,10000,10000,0,1"
+            ],
+            "sha256": "245a3eb212403a9b00df4ea481522747caf0567aab8d0a594496b895bf57a2bc"
+          }
+        },
+        {
+          "step": "undo-claim",
+          "expected": "contested",
+          "counts": [
+            0,
+            0,
+            2,
+            0,
+            2
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": true,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [
+                "R001+R002"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L011",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [
+                "R001+R002"
+              ],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002"
+          ],
+          "freeCents": 10000,
+          "zeroes": [],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 2,
+          "maxEndpointErrorPx": 0,
+          "width": 900,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 4,
+            "accountLines": [
+              "L001,,later,10000,,,1",
+              "L011,,later,10000,,,1"
+            ],
+            "sha256": "7c8dff2fbf1a03933ab55daa9f1f237c146e9d0b3504de4e72e6b5925b71f3f3"
+          }
+        },
+        {
+          "step": "complete",
+          "expected": "complete",
+          "counts": [
+            2,
+            0,
+            3,
+            0,
+            13
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002",
+                "R003",
+                "R004"
+              ],
+              "picks": [
+                "R001+R002",
+                "R003+R004"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L002",
+              "cents": 20000,
+              "method": "later",
+              "bank": [
+                "R005",
+                "R006",
+                "R007",
+                "R008"
+              ],
+              "picks": [
+                "R005+R006",
+                "R007+R008"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L003",
+              "cents": 18000,
+              "method": "later",
+              "bank": [
+                "R009",
+                "R010",
+                "R011",
+                "R012"
+              ],
+              "picks": [
+                "R009+R010",
+                "R011+R012"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L004",
+              "cents": 8520,
+              "method": "exact",
+              "bank": [
+                "R013"
+              ],
+              "picks": [],
+              "releases": 0
+            },
+            {
+              "id": "L005",
+              "cents": -900,
+              "method": "exact",
+              "bank": [
+                "R014"
+              ],
+              "picks": [],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002",
+            "R003",
+            "R004",
+            "R005",
+            "R006",
+            "R007",
+            "R008",
+            "R009",
+            "R010",
+            "R011",
+            "R012",
+            "R015"
+          ],
+          "freeCents": 97000,
+          "zeroes": [
+            "L004",
+            "L005"
+          ],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 8,
+          "maxEndpointErrorPx": 0,
+          "width": 900,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 18,
+            "accountLines": [
+              "L001,,later,10000,,,2",
+              "L002,,later,20000,,,2",
+              "L003,,later,18000,,,2",
+              "L004,R013,exact,8520,8520,0,1",
+              "L005,R014,exact,-900,-900,0,1"
+            ],
+            "sha256": "b9786889e6696a0bd97e58a51cbc0d9d099c5e179be0fd02d8b3c0d0ba02a0e8"
+          }
+        },
+        {
+          "step": "reviewed",
+          "expected": "reviewed",
+          "counts": [
+            2,
+            1,
+            2,
+            0,
+            11
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "fixed",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [],
+              "releases": 1
+            },
+            {
+              "id": "L002",
+              "cents": 20000,
+              "method": "later",
+              "bank": [
+                "R005",
+                "R006",
+                "R007",
+                "R008"
+              ],
+              "picks": [
+                "R005+R006",
+                "R007+R008"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L003",
+              "cents": 18000,
+              "method": "later",
+              "bank": [
+                "R009",
+                "R010",
+                "R011",
+                "R012"
+              ],
+              "picks": [
+                "R009+R010",
+                "R011+R012"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L004",
+              "cents": 8520,
+              "method": "exact",
+              "bank": [
+                "R013"
+              ],
+              "picks": [],
+              "releases": 0
+            },
+            {
+              "id": "L005",
+              "cents": -900,
+              "method": "exact",
+              "bank": [
+                "R014"
+              ],
+              "picks": [],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R003",
+            "R004",
+            "R005",
+            "R006",
+            "R007",
+            "R008",
+            "R009",
+            "R010",
+            "R011",
+            "R012",
+            "R015"
+          ],
+          "freeCents": 87000,
+          "zeroes": [
+            "L001",
+            "L004",
+            "L005"
+          ],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 7,
+          "maxEndpointErrorPx": 0,
+          "width": 900,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 16,
+            "accountLines": [
+              "L001,R001+R002,fixed,10000,10000,0,1",
+              "L002,,later,20000,,,2",
+              "L003,,later,18000,,,2",
+              "L004,R013,exact,8520,8520,0,1",
+              "L005,R014,exact,-900,-900,0,1"
+            ],
+            "sha256": "caa18b555565ee5c581731ea069246a9fe89476bcadab08122beee277f2c0e57"
+          }
+        },
+        {
+          "step": "reset",
+          "expected": "initial",
+          "counts": [
+            0,
+            0,
+            1,
+            0,
+            4
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002",
+                "R003",
+                "R004"
+              ],
+              "picks": [
+                "R001+R002",
+                "R003+R004"
+              ],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002",
+            "R003",
+            "R004"
+          ],
+          "freeCents": 20000,
+          "zeroes": [],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 2,
+          "maxEndpointErrorPx": 0,
+          "width": 900,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        },
+        {
+          "step": "undo-reset",
+          "expected": "reviewed",
+          "counts": [
+            2,
+            1,
+            2,
+            0,
+            11
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": true,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "fixed",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [],
+              "releases": 1
+            },
+            {
+              "id": "L002",
+              "cents": 20000,
+              "method": "later",
+              "bank": [
+                "R005",
+                "R006",
+                "R007",
+                "R008"
+              ],
+              "picks": [
+                "R005+R006",
+                "R007+R008"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L003",
+              "cents": 18000,
+              "method": "later",
+              "bank": [
+                "R009",
+                "R010",
+                "R011",
+                "R012"
+              ],
+              "picks": [
+                "R009+R010",
+                "R011+R012"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L004",
+              "cents": 8520,
+              "method": "exact",
+              "bank": [
+                "R013"
+              ],
+              "picks": [],
+              "releases": 0
+            },
+            {
+              "id": "L005",
+              "cents": -900,
+              "method": "exact",
+              "bank": [
+                "R014"
+              ],
+              "picks": [],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R003",
+            "R004",
+            "R005",
+            "R006",
+            "R007",
+            "R008",
+            "R009",
+            "R010",
+            "R011",
+            "R012",
+            "R015"
+          ],
+          "freeCents": 87000,
+          "zeroes": [
+            "L001",
+            "L004",
+            "L005"
+          ],
+          "layout": [
+            "columns"
+          ],
+          "edgeCount": 7,
+          "maxEndpointErrorPx": 0,
+          "width": 900,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "mode": "keyboard",
+      "tabPresses": 186,
+      "actions": 24,
+      "records": [
+        {
+          "step": "initial",
+          "expected": "initial",
+          "counts": [
+            0,
+            0,
+            1,
+            0,
+            4
+          ],
+          "days": "1",
+          "undo": false,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002",
+                "R003",
+                "R004"
+              ],
+              "picks": [
+                "R001+R002",
+                "R003+R004"
+              ],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002",
+            "R003",
+            "R004"
+          ],
+          "freeCents": 20000,
+          "zeroes": [],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 768,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 5,
+            "accountLines": [
+              "L001,,later,10000,,,2"
+            ],
+            "sha256": "c864e48ac9508b57ff0a296b55bded83af1de2ddf48088df505dc6c28481c817"
+          }
+        },
+        {
+          "step": "locked",
+          "expected": "locked",
+          "counts": [
+            0,
+            1,
+            0,
+            0,
+            2
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "fixed",
+              "bank": [
+                "R003",
+                "R004"
+              ],
+              "picks": [],
+              "releases": 1
+            }
+          ],
+          "free": [
+            "R001",
+            "R002"
+          ],
+          "freeCents": 10000,
+          "zeroes": [
+            "L001"
+          ],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 768,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 3,
+            "accountLines": [
+              "L001,R003+R004,fixed,10000,10000,0,1"
+            ],
+            "sha256": "c5f99d236521e6943944d8375674cf44db3ff3e469893f069109d144919f13f4"
+          }
+        },
+        {
+          "step": "released",
+          "expected": "initial",
+          "counts": [
+            0,
+            0,
+            1,
+            0,
+            4
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002",
+                "R003",
+                "R004"
+              ],
+              "picks": [
+                "R001+R002",
+                "R003+R004"
+              ],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002",
+            "R003",
+            "R004"
+          ],
+          "freeCents": 20000,
+          "zeroes": [],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 768,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 5,
+            "accountLines": [
+              "L001,,later,10000,,,2"
+            ],
+            "sha256": "c864e48ac9508b57ff0a296b55bded83af1de2ddf48088df505dc6c28481c817"
+          }
+        },
+        {
+          "step": "undo-release",
+          "expected": "locked",
+          "counts": [
+            0,
+            1,
+            0,
+            0,
+            2
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": true,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "fixed",
+              "bank": [
+                "R003",
+                "R004"
+              ],
+              "picks": [],
+              "releases": 1
+            }
+          ],
+          "free": [
+            "R001",
+            "R002"
+          ],
+          "freeCents": 10000,
+          "zeroes": [
+            "L001"
+          ],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 768,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        },
+        {
+          "step": "redo-release",
+          "expected": "initial",
+          "counts": [
+            0,
+            0,
+            1,
+            0,
+            4
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002",
+                "R003",
+                "R004"
+              ],
+              "picks": [
+                "R001+R002",
+                "R003+R004"
+              ],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002",
+            "R003",
+            "R004"
+          ],
+          "freeCents": 20000,
+          "zeroes": [],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 768,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        },
+        {
+          "step": "unique",
+          "expected": "unique",
+          "counts": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "split",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [],
+              "releases": 0
+            }
+          ],
+          "free": [],
+          "freeCents": 0,
+          "zeroes": [
+            "L001"
+          ],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 768,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 1,
+            "accountLines": [
+              "L001,R001+R002,split,10000,10000,0,1"
+            ],
+            "sha256": "89a94a7fc9c3be79e73d5fc84225e98abf4e2c9b6910ca6d028e2b9ee3441c75"
+          }
+        },
+        {
+          "step": "same-day",
+          "expected": "sameDay",
+          "counts": [
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "days": "0",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "open",
+              "bank": [],
+              "picks": [],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002"
+          ],
+          "freeCents": 10000,
+          "zeroes": [],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 0,
+          "maxEndpointErrorPx": 0,
+          "width": 768,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        },
+        {
+          "step": "restore-date",
+          "expected": "unique",
+          "counts": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": true,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "split",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [],
+              "releases": 0
+            }
+          ],
+          "free": [],
+          "freeCents": 0,
+          "zeroes": [
+            "L001"
+          ],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 768,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        },
+        {
+          "step": "contested",
+          "expected": "contested",
+          "counts": [
+            0,
+            0,
+            2,
+            0,
+            2
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [
+                "R001+R002"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L011",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [
+                "R001+R002"
+              ],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002"
+          ],
+          "freeCents": 10000,
+          "zeroes": [],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 2,
+          "maxEndpointErrorPx": 0,
+          "width": 768,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 4,
+            "accountLines": [
+              "L001,,later,10000,,,1",
+              "L011,,later,10000,,,1"
+            ],
+            "sha256": "7c8dff2fbf1a03933ab55daa9f1f237c146e9d0b3504de4e72e6b5925b71f3f3"
+          }
+        },
+        {
+          "step": "claimed",
+          "expected": "claimed",
+          "counts": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "open",
+              "bank": [],
+              "picks": [],
+              "releases": 0
+            },
+            {
+              "id": "L011",
+              "cents": 10000,
+              "method": "fixed",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [],
+              "releases": 1
+            }
+          ],
+          "free": [],
+          "freeCents": 0,
+          "zeroes": [
+            "L011"
+          ],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 768,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        },
+        {
+          "step": "conflict",
+          "expected": "claimed",
+          "counts": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "open",
+              "bank": [],
+              "picks": [],
+              "releases": 0
+            },
+            {
+              "id": "L011",
+              "cents": 10000,
+              "method": "fixed",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [],
+              "releases": 1
+            }
+          ],
+          "free": [],
+          "freeCents": 0,
+          "zeroes": [
+            "L011"
+          ],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 768,
+          "overflow": 0,
+          "offline": true,
+          "conflict": true,
+          "csv": {
+            "rowCount": 2,
+            "accountLines": [
+              "L001,,open,10000,,,0",
+              "L011,R001+R002,fixed,10000,10000,0,1"
+            ],
+            "sha256": "245a3eb212403a9b00df4ea481522747caf0567aab8d0a594496b895bf57a2bc"
+          }
+        },
+        {
+          "step": "undo-claim",
+          "expected": "contested",
+          "counts": [
+            0,
+            0,
+            2,
+            0,
+            2
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": true,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [
+                "R001+R002"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L011",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [
+                "R001+R002"
+              ],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002"
+          ],
+          "freeCents": 10000,
+          "zeroes": [],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 2,
+          "maxEndpointErrorPx": 0,
+          "width": 768,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 4,
+            "accountLines": [
+              "L001,,later,10000,,,1",
+              "L011,,later,10000,,,1"
+            ],
+            "sha256": "7c8dff2fbf1a03933ab55daa9f1f237c146e9d0b3504de4e72e6b5925b71f3f3"
+          }
+        },
+        {
+          "step": "complete",
+          "expected": "complete",
+          "counts": [
+            2,
+            0,
+            3,
+            0,
+            13
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002",
+                "R003",
+                "R004"
+              ],
+              "picks": [
+                "R001+R002",
+                "R003+R004"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L002",
+              "cents": 20000,
+              "method": "later",
+              "bank": [
+                "R005",
+                "R006",
+                "R007",
+                "R008"
+              ],
+              "picks": [
+                "R005+R006",
+                "R007+R008"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L003",
+              "cents": 18000,
+              "method": "later",
+              "bank": [
+                "R009",
+                "R010",
+                "R011",
+                "R012"
+              ],
+              "picks": [
+                "R009+R010",
+                "R011+R012"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L004",
+              "cents": 8520,
+              "method": "exact",
+              "bank": [
+                "R013"
+              ],
+              "picks": [],
+              "releases": 0
+            },
+            {
+              "id": "L005",
+              "cents": -900,
+              "method": "exact",
+              "bank": [
+                "R014"
+              ],
+              "picks": [],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002",
+            "R003",
+            "R004",
+            "R005",
+            "R006",
+            "R007",
+            "R008",
+            "R009",
+            "R010",
+            "R011",
+            "R012",
+            "R015"
+          ],
+          "freeCents": 97000,
+          "zeroes": [
+            "L004",
+            "L005"
+          ],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 5,
+          "maxEndpointErrorPx": 0,
+          "width": 768,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 18,
+            "accountLines": [
+              "L001,,later,10000,,,2",
+              "L002,,later,20000,,,2",
+              "L003,,later,18000,,,2",
+              "L004,R013,exact,8520,8520,0,1",
+              "L005,R014,exact,-900,-900,0,1"
+            ],
+            "sha256": "b9786889e6696a0bd97e58a51cbc0d9d099c5e179be0fd02d8b3c0d0ba02a0e8"
+          }
+        },
+        {
+          "step": "reviewed",
+          "expected": "reviewed",
+          "counts": [
+            2,
+            1,
+            2,
+            0,
+            11
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "fixed",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [],
+              "releases": 1
+            },
+            {
+              "id": "L002",
+              "cents": 20000,
+              "method": "later",
+              "bank": [
+                "R005",
+                "R006",
+                "R007",
+                "R008"
+              ],
+              "picks": [
+                "R005+R006",
+                "R007+R008"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L003",
+              "cents": 18000,
+              "method": "later",
+              "bank": [
+                "R009",
+                "R010",
+                "R011",
+                "R012"
+              ],
+              "picks": [
+                "R009+R010",
+                "R011+R012"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L004",
+              "cents": 8520,
+              "method": "exact",
+              "bank": [
+                "R013"
+              ],
+              "picks": [],
+              "releases": 0
+            },
+            {
+              "id": "L005",
+              "cents": -900,
+              "method": "exact",
+              "bank": [
+                "R014"
+              ],
+              "picks": [],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R003",
+            "R004",
+            "R005",
+            "R006",
+            "R007",
+            "R008",
+            "R009",
+            "R010",
+            "R011",
+            "R012",
+            "R015"
+          ],
+          "freeCents": 87000,
+          "zeroes": [
+            "L001",
+            "L004",
+            "L005"
+          ],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 5,
+          "maxEndpointErrorPx": 0,
+          "width": 768,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 16,
+            "accountLines": [
+              "L001,R001+R002,fixed,10000,10000,0,1",
+              "L002,,later,20000,,,2",
+              "L003,,later,18000,,,2",
+              "L004,R013,exact,8520,8520,0,1",
+              "L005,R014,exact,-900,-900,0,1"
+            ],
+            "sha256": "caa18b555565ee5c581731ea069246a9fe89476bcadab08122beee277f2c0e57"
+          }
+        },
+        {
+          "step": "reset",
+          "expected": "initial",
+          "counts": [
+            0,
+            0,
+            1,
+            0,
+            4
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002",
+                "R003",
+                "R004"
+              ],
+              "picks": [
+                "R001+R002",
+                "R003+R004"
+              ],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002",
+            "R003",
+            "R004"
+          ],
+          "freeCents": 20000,
+          "zeroes": [],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 768,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        },
+        {
+          "step": "undo-reset",
+          "expected": "reviewed",
+          "counts": [
+            2,
+            1,
+            2,
+            0,
+            11
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": true,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "fixed",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [],
+              "releases": 1
+            },
+            {
+              "id": "L002",
+              "cents": 20000,
+              "method": "later",
+              "bank": [
+                "R005",
+                "R006",
+                "R007",
+                "R008"
+              ],
+              "picks": [
+                "R005+R006",
+                "R007+R008"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L003",
+              "cents": 18000,
+              "method": "later",
+              "bank": [
+                "R009",
+                "R010",
+                "R011",
+                "R012"
+              ],
+              "picks": [
+                "R009+R010",
+                "R011+R012"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L004",
+              "cents": 8520,
+              "method": "exact",
+              "bank": [
+                "R013"
+              ],
+              "picks": [],
+              "releases": 0
+            },
+            {
+              "id": "L005",
+              "cents": -900,
+              "method": "exact",
+              "bank": [
+                "R014"
+              ],
+              "picks": [],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R003",
+            "R004",
+            "R005",
+            "R006",
+            "R007",
+            "R008",
+            "R009",
+            "R010",
+            "R011",
+            "R012",
+            "R015"
+          ],
+          "freeCents": 87000,
+          "zeroes": [
+            "L001",
+            "L004",
+            "L005"
+          ],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 5,
+          "maxEndpointErrorPx": 0,
+          "width": 768,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mode": "touch",
+      "tabPresses": 0,
+      "actions": 24,
+      "records": [
+        {
+          "step": "initial",
+          "expected": "initial",
+          "counts": [
+            0,
+            0,
+            1,
+            0,
+            4
+          ],
+          "days": "1",
+          "undo": false,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002",
+                "R003",
+                "R004"
+              ],
+              "picks": [
+                "R001+R002",
+                "R003+R004"
+              ],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002",
+            "R003",
+            "R004"
+          ],
+          "freeCents": 20000,
+          "zeroes": [],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 390,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "screenshot": "phone-initial.png",
+          "csv": {
+            "rowCount": 5,
+            "accountLines": [
+              "L001,,later,10000,,,2"
+            ],
+            "sha256": "c864e48ac9508b57ff0a296b55bded83af1de2ddf48088df505dc6c28481c817"
+          }
+        },
+        {
+          "step": "locked",
+          "expected": "locked",
+          "counts": [
+            0,
+            1,
+            0,
+            0,
+            2
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "fixed",
+              "bank": [
+                "R003",
+                "R004"
+              ],
+              "picks": [],
+              "releases": 1
+            }
+          ],
+          "free": [
+            "R001",
+            "R002"
+          ],
+          "freeCents": 10000,
+          "zeroes": [
+            "L001"
+          ],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 390,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "screenshot": "phone-locked.png",
+          "csv": {
+            "rowCount": 3,
+            "accountLines": [
+              "L001,R003+R004,fixed,10000,10000,0,1"
+            ],
+            "sha256": "c5f99d236521e6943944d8375674cf44db3ff3e469893f069109d144919f13f4"
+          }
+        },
+        {
+          "step": "released",
+          "expected": "initial",
+          "counts": [
+            0,
+            0,
+            1,
+            0,
+            4
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002",
+                "R003",
+                "R004"
+              ],
+              "picks": [
+                "R001+R002",
+                "R003+R004"
+              ],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002",
+            "R003",
+            "R004"
+          ],
+          "freeCents": 20000,
+          "zeroes": [],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 390,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "screenshot": "phone-released.png",
+          "csv": {
+            "rowCount": 5,
+            "accountLines": [
+              "L001,,later,10000,,,2"
+            ],
+            "sha256": "c864e48ac9508b57ff0a296b55bded83af1de2ddf48088df505dc6c28481c817"
+          }
+        },
+        {
+          "step": "undo-release",
+          "expected": "locked",
+          "counts": [
+            0,
+            1,
+            0,
+            0,
+            2
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": true,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "fixed",
+              "bank": [
+                "R003",
+                "R004"
+              ],
+              "picks": [],
+              "releases": 1
+            }
+          ],
+          "free": [
+            "R001",
+            "R002"
+          ],
+          "freeCents": 10000,
+          "zeroes": [
+            "L001"
+          ],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 390,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        },
+        {
+          "step": "redo-release",
+          "expected": "initial",
+          "counts": [
+            0,
+            0,
+            1,
+            0,
+            4
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002",
+                "R003",
+                "R004"
+              ],
+              "picks": [
+                "R001+R002",
+                "R003+R004"
+              ],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002",
+            "R003",
+            "R004"
+          ],
+          "freeCents": 20000,
+          "zeroes": [],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 390,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        },
+        {
+          "step": "unique",
+          "expected": "unique",
+          "counts": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "split",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [],
+              "releases": 0
+            }
+          ],
+          "free": [],
+          "freeCents": 0,
+          "zeroes": [
+            "L001"
+          ],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 390,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 1,
+            "accountLines": [
+              "L001,R001+R002,split,10000,10000,0,1"
+            ],
+            "sha256": "89a94a7fc9c3be79e73d5fc84225e98abf4e2c9b6910ca6d028e2b9ee3441c75"
+          }
+        },
+        {
+          "step": "same-day",
+          "expected": "sameDay",
+          "counts": [
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "days": "0",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "open",
+              "bank": [],
+              "picks": [],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002"
+          ],
+          "freeCents": 10000,
+          "zeroes": [],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 0,
+          "maxEndpointErrorPx": 0,
+          "width": 390,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        },
+        {
+          "step": "restore-date",
+          "expected": "unique",
+          "counts": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": true,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "split",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [],
+              "releases": 0
+            }
+          ],
+          "free": [],
+          "freeCents": 0,
+          "zeroes": [
+            "L001"
+          ],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 390,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        },
+        {
+          "step": "contested",
+          "expected": "contested",
+          "counts": [
+            0,
+            0,
+            2,
+            0,
+            2
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [
+                "R001+R002"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L011",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [
+                "R001+R002"
+              ],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002"
+          ],
+          "freeCents": 10000,
+          "zeroes": [],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 2,
+          "maxEndpointErrorPx": 0,
+          "width": 390,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 4,
+            "accountLines": [
+              "L001,,later,10000,,,1",
+              "L011,,later,10000,,,1"
+            ],
+            "sha256": "7c8dff2fbf1a03933ab55daa9f1f237c146e9d0b3504de4e72e6b5925b71f3f3"
+          }
+        },
+        {
+          "step": "claimed",
+          "expected": "claimed",
+          "counts": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "open",
+              "bank": [],
+              "picks": [],
+              "releases": 0
+            },
+            {
+              "id": "L011",
+              "cents": 10000,
+              "method": "fixed",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [],
+              "releases": 1
+            }
+          ],
+          "free": [],
+          "freeCents": 0,
+          "zeroes": [
+            "L011"
+          ],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 390,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        },
+        {
+          "step": "conflict",
+          "expected": "claimed",
+          "counts": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "open",
+              "bank": [],
+              "picks": [],
+              "releases": 0
+            },
+            {
+              "id": "L011",
+              "cents": 10000,
+              "method": "fixed",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [],
+              "releases": 1
+            }
+          ],
+          "free": [],
+          "freeCents": 0,
+          "zeroes": [
+            "L011"
+          ],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 390,
+          "overflow": 0,
+          "offline": true,
+          "conflict": true,
+          "csv": {
+            "rowCount": 2,
+            "accountLines": [
+              "L001,,open,10000,,,0",
+              "L011,R001+R002,fixed,10000,10000,0,1"
+            ],
+            "sha256": "245a3eb212403a9b00df4ea481522747caf0567aab8d0a594496b895bf57a2bc"
+          }
+        },
+        {
+          "step": "undo-claim",
+          "expected": "contested",
+          "counts": [
+            0,
+            0,
+            2,
+            0,
+            2
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": true,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [
+                "R001+R002"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L011",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [
+                "R001+R002"
+              ],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002"
+          ],
+          "freeCents": 10000,
+          "zeroes": [],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 2,
+          "maxEndpointErrorPx": 0,
+          "width": 390,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 4,
+            "accountLines": [
+              "L001,,later,10000,,,1",
+              "L011,,later,10000,,,1"
+            ],
+            "sha256": "7c8dff2fbf1a03933ab55daa9f1f237c146e9d0b3504de4e72e6b5925b71f3f3"
+          }
+        },
+        {
+          "step": "complete",
+          "expected": "complete",
+          "counts": [
+            2,
+            0,
+            3,
+            0,
+            13
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002",
+                "R003",
+                "R004"
+              ],
+              "picks": [
+                "R001+R002",
+                "R003+R004"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L002",
+              "cents": 20000,
+              "method": "later",
+              "bank": [
+                "R005",
+                "R006",
+                "R007",
+                "R008"
+              ],
+              "picks": [
+                "R005+R006",
+                "R007+R008"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L003",
+              "cents": 18000,
+              "method": "later",
+              "bank": [
+                "R009",
+                "R010",
+                "R011",
+                "R012"
+              ],
+              "picks": [
+                "R009+R010",
+                "R011+R012"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L004",
+              "cents": 8520,
+              "method": "exact",
+              "bank": [
+                "R013"
+              ],
+              "picks": [],
+              "releases": 0
+            },
+            {
+              "id": "L005",
+              "cents": -900,
+              "method": "exact",
+              "bank": [
+                "R014"
+              ],
+              "picks": [],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002",
+            "R003",
+            "R004",
+            "R005",
+            "R006",
+            "R007",
+            "R008",
+            "R009",
+            "R010",
+            "R011",
+            "R012",
+            "R015"
+          ],
+          "freeCents": 97000,
+          "zeroes": [
+            "L004",
+            "L005"
+          ],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 5,
+          "maxEndpointErrorPx": 0,
+          "width": 390,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 18,
+            "accountLines": [
+              "L001,,later,10000,,,2",
+              "L002,,later,20000,,,2",
+              "L003,,later,18000,,,2",
+              "L004,R013,exact,8520,8520,0,1",
+              "L005,R014,exact,-900,-900,0,1"
+            ],
+            "sha256": "b9786889e6696a0bd97e58a51cbc0d9d099c5e179be0fd02d8b3c0d0ba02a0e8"
+          }
+        },
+        {
+          "step": "reviewed",
+          "expected": "reviewed",
+          "counts": [
+            2,
+            1,
+            2,
+            0,
+            11
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "fixed",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [],
+              "releases": 1
+            },
+            {
+              "id": "L002",
+              "cents": 20000,
+              "method": "later",
+              "bank": [
+                "R005",
+                "R006",
+                "R007",
+                "R008"
+              ],
+              "picks": [
+                "R005+R006",
+                "R007+R008"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L003",
+              "cents": 18000,
+              "method": "later",
+              "bank": [
+                "R009",
+                "R010",
+                "R011",
+                "R012"
+              ],
+              "picks": [
+                "R009+R010",
+                "R011+R012"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L004",
+              "cents": 8520,
+              "method": "exact",
+              "bank": [
+                "R013"
+              ],
+              "picks": [],
+              "releases": 0
+            },
+            {
+              "id": "L005",
+              "cents": -900,
+              "method": "exact",
+              "bank": [
+                "R014"
+              ],
+              "picks": [],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R003",
+            "R004",
+            "R005",
+            "R006",
+            "R007",
+            "R008",
+            "R009",
+            "R010",
+            "R011",
+            "R012",
+            "R015"
+          ],
+          "freeCents": 87000,
+          "zeroes": [
+            "L001",
+            "L004",
+            "L005"
+          ],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 5,
+          "maxEndpointErrorPx": 0,
+          "width": 390,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 16,
+            "accountLines": [
+              "L001,R001+R002,fixed,10000,10000,0,1",
+              "L002,,later,20000,,,2",
+              "L003,,later,18000,,,2",
+              "L004,R013,exact,8520,8520,0,1",
+              "L005,R014,exact,-900,-900,0,1"
+            ],
+            "sha256": "caa18b555565ee5c581731ea069246a9fe89476bcadab08122beee277f2c0e57"
+          }
+        },
+        {
+          "step": "reset",
+          "expected": "initial",
+          "counts": [
+            0,
+            0,
+            1,
+            0,
+            4
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002",
+                "R003",
+                "R004"
+              ],
+              "picks": [
+                "R001+R002",
+                "R003+R004"
+              ],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002",
+            "R003",
+            "R004"
+          ],
+          "freeCents": 20000,
+          "zeroes": [],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 390,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        },
+        {
+          "step": "undo-reset",
+          "expected": "reviewed",
+          "counts": [
+            2,
+            1,
+            2,
+            0,
+            11
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": true,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "fixed",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [],
+              "releases": 1
+            },
+            {
+              "id": "L002",
+              "cents": 20000,
+              "method": "later",
+              "bank": [
+                "R005",
+                "R006",
+                "R007",
+                "R008"
+              ],
+              "picks": [
+                "R005+R006",
+                "R007+R008"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L003",
+              "cents": 18000,
+              "method": "later",
+              "bank": [
+                "R009",
+                "R010",
+                "R011",
+                "R012"
+              ],
+              "picks": [
+                "R009+R010",
+                "R011+R012"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L004",
+              "cents": 8520,
+              "method": "exact",
+              "bank": [
+                "R013"
+              ],
+              "picks": [],
+              "releases": 0
+            },
+            {
+              "id": "L005",
+              "cents": -900,
+              "method": "exact",
+              "bank": [
+                "R014"
+              ],
+              "picks": [],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R003",
+            "R004",
+            "R005",
+            "R006",
+            "R007",
+            "R008",
+            "R009",
+            "R010",
+            "R011",
+            "R012",
+            "R015"
+          ],
+          "freeCents": 87000,
+          "zeroes": [
+            "L001",
+            "L004",
+            "L005"
+          ],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 5,
+          "maxEndpointErrorPx": 0,
+          "width": 390,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "mode": "touch",
+      "tabPresses": 0,
+      "actions": 24,
+      "records": [
+        {
+          "step": "initial",
+          "expected": "initial",
+          "counts": [
+            0,
+            0,
+            1,
+            0,
+            4
+          ],
+          "days": "1",
+          "undo": false,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002",
+                "R003",
+                "R004"
+              ],
+              "picks": [
+                "R001+R002",
+                "R003+R004"
+              ],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002",
+            "R003",
+            "R004"
+          ],
+          "freeCents": 20000,
+          "zeroes": [],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 320,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "screenshot": "compact.png",
+          "csv": {
+            "rowCount": 5,
+            "accountLines": [
+              "L001,,later,10000,,,2"
+            ],
+            "sha256": "c864e48ac9508b57ff0a296b55bded83af1de2ddf48088df505dc6c28481c817"
+          }
+        },
+        {
+          "step": "locked",
+          "expected": "locked",
+          "counts": [
+            0,
+            1,
+            0,
+            0,
+            2
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "fixed",
+              "bank": [
+                "R003",
+                "R004"
+              ],
+              "picks": [],
+              "releases": 1
+            }
+          ],
+          "free": [
+            "R001",
+            "R002"
+          ],
+          "freeCents": 10000,
+          "zeroes": [
+            "L001"
+          ],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 320,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 3,
+            "accountLines": [
+              "L001,R003+R004,fixed,10000,10000,0,1"
+            ],
+            "sha256": "c5f99d236521e6943944d8375674cf44db3ff3e469893f069109d144919f13f4"
+          }
+        },
+        {
+          "step": "released",
+          "expected": "initial",
+          "counts": [
+            0,
+            0,
+            1,
+            0,
+            4
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002",
+                "R003",
+                "R004"
+              ],
+              "picks": [
+                "R001+R002",
+                "R003+R004"
+              ],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002",
+            "R003",
+            "R004"
+          ],
+          "freeCents": 20000,
+          "zeroes": [],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 320,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 5,
+            "accountLines": [
+              "L001,,later,10000,,,2"
+            ],
+            "sha256": "c864e48ac9508b57ff0a296b55bded83af1de2ddf48088df505dc6c28481c817"
+          }
+        },
+        {
+          "step": "undo-release",
+          "expected": "locked",
+          "counts": [
+            0,
+            1,
+            0,
+            0,
+            2
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": true,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "fixed",
+              "bank": [
+                "R003",
+                "R004"
+              ],
+              "picks": [],
+              "releases": 1
+            }
+          ],
+          "free": [
+            "R001",
+            "R002"
+          ],
+          "freeCents": 10000,
+          "zeroes": [
+            "L001"
+          ],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 320,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        },
+        {
+          "step": "redo-release",
+          "expected": "initial",
+          "counts": [
+            0,
+            0,
+            1,
+            0,
+            4
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002",
+                "R003",
+                "R004"
+              ],
+              "picks": [
+                "R001+R002",
+                "R003+R004"
+              ],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002",
+            "R003",
+            "R004"
+          ],
+          "freeCents": 20000,
+          "zeroes": [],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 320,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        },
+        {
+          "step": "unique",
+          "expected": "unique",
+          "counts": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "split",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [],
+              "releases": 0
+            }
+          ],
+          "free": [],
+          "freeCents": 0,
+          "zeroes": [
+            "L001"
+          ],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 320,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 1,
+            "accountLines": [
+              "L001,R001+R002,split,10000,10000,0,1"
+            ],
+            "sha256": "89a94a7fc9c3be79e73d5fc84225e98abf4e2c9b6910ca6d028e2b9ee3441c75"
+          }
+        },
+        {
+          "step": "same-day",
+          "expected": "sameDay",
+          "counts": [
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "days": "0",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "open",
+              "bank": [],
+              "picks": [],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002"
+          ],
+          "freeCents": 10000,
+          "zeroes": [],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 0,
+          "maxEndpointErrorPx": 0,
+          "width": 320,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        },
+        {
+          "step": "restore-date",
+          "expected": "unique",
+          "counts": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": true,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "split",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [],
+              "releases": 0
+            }
+          ],
+          "free": [],
+          "freeCents": 0,
+          "zeroes": [
+            "L001"
+          ],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 320,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        },
+        {
+          "step": "contested",
+          "expected": "contested",
+          "counts": [
+            0,
+            0,
+            2,
+            0,
+            2
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [
+                "R001+R002"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L011",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [
+                "R001+R002"
+              ],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002"
+          ],
+          "freeCents": 10000,
+          "zeroes": [],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 2,
+          "maxEndpointErrorPx": 0,
+          "width": 320,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 4,
+            "accountLines": [
+              "L001,,later,10000,,,1",
+              "L011,,later,10000,,,1"
+            ],
+            "sha256": "7c8dff2fbf1a03933ab55daa9f1f237c146e9d0b3504de4e72e6b5925b71f3f3"
+          }
+        },
+        {
+          "step": "claimed",
+          "expected": "claimed",
+          "counts": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "open",
+              "bank": [],
+              "picks": [],
+              "releases": 0
+            },
+            {
+              "id": "L011",
+              "cents": 10000,
+              "method": "fixed",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [],
+              "releases": 1
+            }
+          ],
+          "free": [],
+          "freeCents": 0,
+          "zeroes": [
+            "L011"
+          ],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 320,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        },
+        {
+          "step": "conflict",
+          "expected": "claimed",
+          "counts": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "open",
+              "bank": [],
+              "picks": [],
+              "releases": 0
+            },
+            {
+              "id": "L011",
+              "cents": 10000,
+              "method": "fixed",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [],
+              "releases": 1
+            }
+          ],
+          "free": [],
+          "freeCents": 0,
+          "zeroes": [
+            "L011"
+          ],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 320,
+          "overflow": 0,
+          "offline": true,
+          "conflict": true,
+          "csv": {
+            "rowCount": 2,
+            "accountLines": [
+              "L001,,open,10000,,,0",
+              "L011,R001+R002,fixed,10000,10000,0,1"
+            ],
+            "sha256": "245a3eb212403a9b00df4ea481522747caf0567aab8d0a594496b895bf57a2bc"
+          }
+        },
+        {
+          "step": "undo-claim",
+          "expected": "contested",
+          "counts": [
+            0,
+            0,
+            2,
+            0,
+            2
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": true,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [
+                "R001+R002"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L011",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [
+                "R001+R002"
+              ],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002"
+          ],
+          "freeCents": 10000,
+          "zeroes": [],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 2,
+          "maxEndpointErrorPx": 0,
+          "width": 320,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 4,
+            "accountLines": [
+              "L001,,later,10000,,,1",
+              "L011,,later,10000,,,1"
+            ],
+            "sha256": "7c8dff2fbf1a03933ab55daa9f1f237c146e9d0b3504de4e72e6b5925b71f3f3"
+          }
+        },
+        {
+          "step": "complete",
+          "expected": "complete",
+          "counts": [
+            2,
+            0,
+            3,
+            0,
+            13
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002",
+                "R003",
+                "R004"
+              ],
+              "picks": [
+                "R001+R002",
+                "R003+R004"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L002",
+              "cents": 20000,
+              "method": "later",
+              "bank": [
+                "R005",
+                "R006",
+                "R007",
+                "R008"
+              ],
+              "picks": [
+                "R005+R006",
+                "R007+R008"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L003",
+              "cents": 18000,
+              "method": "later",
+              "bank": [
+                "R009",
+                "R010",
+                "R011",
+                "R012"
+              ],
+              "picks": [
+                "R009+R010",
+                "R011+R012"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L004",
+              "cents": 8520,
+              "method": "exact",
+              "bank": [
+                "R013"
+              ],
+              "picks": [],
+              "releases": 0
+            },
+            {
+              "id": "L005",
+              "cents": -900,
+              "method": "exact",
+              "bank": [
+                "R014"
+              ],
+              "picks": [],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002",
+            "R003",
+            "R004",
+            "R005",
+            "R006",
+            "R007",
+            "R008",
+            "R009",
+            "R010",
+            "R011",
+            "R012",
+            "R015"
+          ],
+          "freeCents": 97000,
+          "zeroes": [
+            "L004",
+            "L005"
+          ],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 5,
+          "maxEndpointErrorPx": 0,
+          "width": 320,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 18,
+            "accountLines": [
+              "L001,,later,10000,,,2",
+              "L002,,later,20000,,,2",
+              "L003,,later,18000,,,2",
+              "L004,R013,exact,8520,8520,0,1",
+              "L005,R014,exact,-900,-900,0,1"
+            ],
+            "sha256": "b9786889e6696a0bd97e58a51cbc0d9d099c5e179be0fd02d8b3c0d0ba02a0e8"
+          }
+        },
+        {
+          "step": "reviewed",
+          "expected": "reviewed",
+          "counts": [
+            2,
+            1,
+            2,
+            0,
+            11
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "fixed",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [],
+              "releases": 1
+            },
+            {
+              "id": "L002",
+              "cents": 20000,
+              "method": "later",
+              "bank": [
+                "R005",
+                "R006",
+                "R007",
+                "R008"
+              ],
+              "picks": [
+                "R005+R006",
+                "R007+R008"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L003",
+              "cents": 18000,
+              "method": "later",
+              "bank": [
+                "R009",
+                "R010",
+                "R011",
+                "R012"
+              ],
+              "picks": [
+                "R009+R010",
+                "R011+R012"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L004",
+              "cents": 8520,
+              "method": "exact",
+              "bank": [
+                "R013"
+              ],
+              "picks": [],
+              "releases": 0
+            },
+            {
+              "id": "L005",
+              "cents": -900,
+              "method": "exact",
+              "bank": [
+                "R014"
+              ],
+              "picks": [],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R003",
+            "R004",
+            "R005",
+            "R006",
+            "R007",
+            "R008",
+            "R009",
+            "R010",
+            "R011",
+            "R012",
+            "R015"
+          ],
+          "freeCents": 87000,
+          "zeroes": [
+            "L001",
+            "L004",
+            "L005"
+          ],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 5,
+          "maxEndpointErrorPx": 0,
+          "width": 320,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false,
+          "csv": {
+            "rowCount": 16,
+            "accountLines": [
+              "L001,R001+R002,fixed,10000,10000,0,1",
+              "L002,,later,20000,,,2",
+              "L003,,later,18000,,,2",
+              "L004,R013,exact,8520,8520,0,1",
+              "L005,R014,exact,-900,-900,0,1"
+            ],
+            "sha256": "caa18b555565ee5c581731ea069246a9fe89476bcadab08122beee277f2c0e57"
+          }
+        },
+        {
+          "step": "reset",
+          "expected": "initial",
+          "counts": [
+            0,
+            0,
+            1,
+            0,
+            4
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": false,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "later",
+              "bank": [
+                "R001",
+                "R002",
+                "R003",
+                "R004"
+              ],
+              "picks": [
+                "R001+R002",
+                "R003+R004"
+              ],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R001",
+            "R002",
+            "R003",
+            "R004"
+          ],
+          "freeCents": 20000,
+          "zeroes": [],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 1,
+          "maxEndpointErrorPx": 0,
+          "width": 320,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        },
+        {
+          "step": "undo-reset",
+          "expected": "reviewed",
+          "counts": [
+            2,
+            1,
+            2,
+            0,
+            11
+          ],
+          "days": "1",
+          "undo": true,
+          "redo": true,
+          "rows": [
+            {
+              "id": "L001",
+              "cents": 10000,
+              "method": "fixed",
+              "bank": [
+                "R001",
+                "R002"
+              ],
+              "picks": [],
+              "releases": 1
+            },
+            {
+              "id": "L002",
+              "cents": 20000,
+              "method": "later",
+              "bank": [
+                "R005",
+                "R006",
+                "R007",
+                "R008"
+              ],
+              "picks": [
+                "R005+R006",
+                "R007+R008"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L003",
+              "cents": 18000,
+              "method": "later",
+              "bank": [
+                "R009",
+                "R010",
+                "R011",
+                "R012"
+              ],
+              "picks": [
+                "R009+R010",
+                "R011+R012"
+              ],
+              "releases": 0
+            },
+            {
+              "id": "L004",
+              "cents": 8520,
+              "method": "exact",
+              "bank": [
+                "R013"
+              ],
+              "picks": [],
+              "releases": 0
+            },
+            {
+              "id": "L005",
+              "cents": -900,
+              "method": "exact",
+              "bank": [
+                "R014"
+              ],
+              "picks": [],
+              "releases": 0
+            }
+          ],
+          "free": [
+            "R003",
+            "R004",
+            "R005",
+            "R006",
+            "R007",
+            "R008",
+            "R009",
+            "R010",
+            "R011",
+            "R012",
+            "R015"
+          ],
+          "freeCents": 87000,
+          "zeroes": [
+            "L001",
+            "L004",
+            "L005"
+          ],
+          "layout": [
+            "stack"
+          ],
+          "edgeCount": 5,
+          "maxEndpointErrorPx": 0,
+          "width": 320,
+          "overflow": 0,
+          "offline": true,
+          "conflict": false
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    "desktop-initial.png",
+    "desktop-locked.png",
+    "desktop-released.png",
+    "desktop-contested.png",
+    "desktop-conflict.png",
+    "desktop-complete.png",
+    "phone-initial.png",
+    "phone-locked.png",
+    "phone-released.png",
+    "compact.png"
+  ],
+  "issues": [],
+  "externalRequests": 0,
+  "consoleIssues": 0,
+  "pageErrors": 0
+}

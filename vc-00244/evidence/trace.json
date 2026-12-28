@@ -1,0 +1,540 @@
+{
+  "passed": true,
+  "htmlSha256": "21a6a73d525b1e8ae0941c9a556867b904414a1aa752e4fad626aea51bf2de01",
+  "playwright": "1.62.1",
+  "recordCount": 33,
+  "downloadCount": 15,
+  "runs": [
+    {
+      "width": 1440,
+      "height": 960,
+      "input": "Tab + Enter/Space",
+      "records": [
+        {
+          "step": "contested",
+          "selection": null,
+          "markers": [
+            0,
+            0,
+            0
+          ],
+          "traceButtons": 4,
+          "waiting": 2,
+          "locked": 0,
+          "free": 2,
+          "overflow": 0
+        },
+        {
+          "step": "trace",
+          "selection": [
+            "L011",
+            "R002",
+            "R001+R002"
+          ],
+          "markers": [
+            1,
+            1,
+            1
+          ],
+          "traceButtons": 4,
+          "waiting": 2,
+          "locked": 0,
+          "free": 2,
+          "overflow": 0
+        },
+        {
+          "step": "back",
+          "selection": null,
+          "markers": [
+            0,
+            0,
+            0
+          ],
+          "traceButtons": 4,
+          "waiting": 2,
+          "locked": 0,
+          "free": 2,
+          "overflow": 0
+        },
+        {
+          "step": "switch",
+          "selection": null,
+          "markers": [
+            0,
+            0,
+            0
+          ],
+          "traceButtons": 12,
+          "waiting": 3,
+          "locked": 0,
+          "free": 13,
+          "overflow": 0
+        },
+        {
+          "step": "undo-switch",
+          "selection": null,
+          "markers": [
+            0,
+            0,
+            0
+          ],
+          "traceButtons": 4,
+          "waiting": 2,
+          "locked": 0,
+          "free": 2,
+          "overflow": 0
+        },
+        {
+          "step": "lock",
+          "selection": null,
+          "markers": [
+            0,
+            0,
+            0
+          ],
+          "traceButtons": 0,
+          "waiting": 0,
+          "locked": 1,
+          "free": 0,
+          "overflow": 0
+        },
+        {
+          "step": "undo-lock",
+          "selection": null,
+          "markers": [
+            0,
+            0,
+            0
+          ],
+          "traceButtons": 4,
+          "waiting": 2,
+          "locked": 0,
+          "free": 2,
+          "overflow": 0
+        },
+        {
+          "step": "undo-while-tracing",
+          "selection": null,
+          "markers": [
+            0,
+            0,
+            0
+          ],
+          "traceButtons": 4,
+          "waiting": 1,
+          "locked": 0,
+          "free": 4,
+          "overflow": 0
+        },
+        {
+          "step": "first-page",
+          "selection": null,
+          "markers": [
+            0,
+            0,
+            0
+          ],
+          "traceButtons": 10,
+          "waiting": 1,
+          "locked": 0,
+          "free": 10,
+          "overflow": 0
+        },
+        {
+          "step": "second-page",
+          "selection": [
+            "L100",
+            "R010",
+            "R001+R010"
+          ],
+          "markers": [
+            1,
+            1,
+            1
+          ],
+          "traceButtons": 10,
+          "waiting": 1,
+          "locked": 0,
+          "free": 10,
+          "overflow": 0
+        },
+        {
+          "step": "back-from-page2",
+          "selection": null,
+          "markers": [
+            0,
+            0,
+            0
+          ],
+          "traceButtons": 10,
+          "waiting": 1,
+          "locked": 0,
+          "free": 10,
+          "overflow": 0
+        }
+      ],
+      "csv": {
+        "before": "7c8dff2fbf1a03933ab55daa9f1f237c146e9d0b3504de4e72e6b5925b71f3f3",
+        "during": "7c8dff2fbf1a03933ab55daa9f1f237c146e9d0b3504de4e72e6b5925b71f3f3",
+        "after": "7c8dff2fbf1a03933ab55daa9f1f237c146e9d0b3504de4e72e6b5925b71f3f3",
+        "page1": "81192708be3f1c8dbfbbc03907dd62ffcae70daf2261e9cac908feb7ce97c3d2",
+        "page2": "81192708be3f1c8dbfbbc03907dd62ffcae70daf2261e9cac908feb7ce97c3d2"
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "input": "Chrome touch emulation",
+      "records": [
+        {
+          "step": "contested",
+          "selection": null,
+          "markers": [
+            0,
+            0,
+            0
+          ],
+          "traceButtons": 4,
+          "waiting": 2,
+          "locked": 0,
+          "free": 2,
+          "overflow": 0
+        },
+        {
+          "step": "trace",
+          "selection": [
+            "L011",
+            "R002",
+            "R001+R002"
+          ],
+          "markers": [
+            1,
+            1,
+            1
+          ],
+          "traceButtons": 4,
+          "waiting": 2,
+          "locked": 0,
+          "free": 2,
+          "overflow": 0
+        },
+        {
+          "step": "back",
+          "selection": null,
+          "markers": [
+            0,
+            0,
+            0
+          ],
+          "traceButtons": 4,
+          "waiting": 2,
+          "locked": 0,
+          "free": 2,
+          "overflow": 0
+        },
+        {
+          "step": "switch",
+          "selection": null,
+          "markers": [
+            0,
+            0,
+            0
+          ],
+          "traceButtons": 12,
+          "waiting": 3,
+          "locked": 0,
+          "free": 13,
+          "overflow": 0
+        },
+        {
+          "step": "undo-switch",
+          "selection": null,
+          "markers": [
+            0,
+            0,
+            0
+          ],
+          "traceButtons": 4,
+          "waiting": 2,
+          "locked": 0,
+          "free": 2,
+          "overflow": 0
+        },
+        {
+          "step": "lock",
+          "selection": null,
+          "markers": [
+            0,
+            0,
+            0
+          ],
+          "traceButtons": 0,
+          "waiting": 0,
+          "locked": 1,
+          "free": 0,
+          "overflow": 0
+        },
+        {
+          "step": "undo-lock",
+          "selection": null,
+          "markers": [
+            0,
+            0,
+            0
+          ],
+          "traceButtons": 4,
+          "waiting": 2,
+          "locked": 0,
+          "free": 2,
+          "overflow": 0
+        },
+        {
+          "step": "undo-while-tracing",
+          "selection": null,
+          "markers": [
+            0,
+            0,
+            0
+          ],
+          "traceButtons": 4,
+          "waiting": 1,
+          "locked": 0,
+          "free": 4,
+          "overflow": 0
+        },
+        {
+          "step": "first-page",
+          "selection": null,
+          "markers": [
+            0,
+            0,
+            0
+          ],
+          "traceButtons": 10,
+          "waiting": 1,
+          "locked": 0,
+          "free": 10,
+          "overflow": 0
+        },
+        {
+          "step": "second-page",
+          "selection": [
+            "L100",
+            "R010",
+            "R001+R010"
+          ],
+          "markers": [
+            1,
+            1,
+            1
+          ],
+          "traceButtons": 10,
+          "waiting": 1,
+          "locked": 0,
+          "free": 10,
+          "overflow": 0
+        },
+        {
+          "step": "back-from-page2",
+          "selection": null,
+          "markers": [
+            0,
+            0,
+            0
+          ],
+          "traceButtons": 10,
+          "waiting": 1,
+          "locked": 0,
+          "free": 10,
+          "overflow": 0
+        }
+      ],
+      "csv": {
+        "before": "7c8dff2fbf1a03933ab55daa9f1f237c146e9d0b3504de4e72e6b5925b71f3f3",
+        "during": "7c8dff2fbf1a03933ab55daa9f1f237c146e9d0b3504de4e72e6b5925b71f3f3",
+        "after": "7c8dff2fbf1a03933ab55daa9f1f237c146e9d0b3504de4e72e6b5925b71f3f3",
+        "page1": "81192708be3f1c8dbfbbc03907dd62ffcae70daf2261e9cac908feb7ce97c3d2",
+        "page2": "81192708be3f1c8dbfbbc03907dd62ffcae70daf2261e9cac908feb7ce97c3d2"
+      }
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "input": "Chrome touch emulation",
+      "records": [
+        {
+          "step": "contested",
+          "selection": null,
+          "markers": [
+            0,
+            0,
+            0
+          ],
+          "traceButtons": 4,
+          "waiting": 2,
+          "locked": 0,
+          "free": 2,
+          "overflow": 0
+        },
+        {
+          "step": "trace",
+          "selection": [
+            "L011",
+            "R002",
+            "R001+R002"
+          ],
+          "markers": [
+            1,
+            1,
+            1
+          ],
+          "traceButtons": 4,
+          "waiting": 2,
+          "locked": 0,
+          "free": 2,
+          "overflow": 0
+        },
+        {
+          "step": "back",
+          "selection": null,
+          "markers": [
+            0,
+            0,
+            0
+          ],
+          "traceButtons": 4,
+          "waiting": 2,
+          "locked": 0,
+          "free": 2,
+          "overflow": 0
+        },
+        {
+          "step": "switch",
+          "selection": null,
+          "markers": [
+            0,
+            0,
+            0
+          ],
+          "traceButtons": 12,
+          "waiting": 3,
+          "locked": 0,
+          "free": 13,
+          "overflow": 0
+        },
+        {
+          "step": "undo-switch",
+          "selection": null,
+          "markers": [
+            0,
+            0,
+            0
+          ],
+          "traceButtons": 4,
+          "waiting": 2,
+          "locked": 0,
+          "free": 2,
+          "overflow": 0
+        },
+        {
+          "step": "lock",
+          "selection": null,
+          "markers": [
+            0,
+            0,
+            0
+          ],
+          "traceButtons": 0,
+          "waiting": 0,
+          "locked": 1,
+          "free": 0,
+          "overflow": 0
+        },
+        {
+          "step": "undo-lock",
+          "selection": null,
+          "markers": [
+            0,
+            0,
+            0
+          ],
+          "traceButtons": 4,
+          "waiting": 2,
+          "locked": 0,
+          "free": 2,
+          "overflow": 0
+        },
+        {
+          "step": "undo-while-tracing",
+          "selection": null,
+          "markers": [
+            0,
+            0,
+            0
+          ],
+          "traceButtons": 4,
+          "waiting": 1,
+          "locked": 0,
+          "free": 4,
+          "overflow": 0
+        },
+        {
+          "step": "first-page",
+          "selection": null,
+          "markers": [
+            0,
+            0,
+            0
+          ],
+          "traceButtons": 10,
+          "waiting": 1,
+          "locked": 0,
+          "free": 10,
+          "overflow": 0
+        },
+        {
+          "step": "second-page",
+          "selection": [
+            "L100",
+            "R010",
+            "R001+R010"
+          ],
+          "markers": [
+            1,
+            1,
+            1
+          ],
+          "traceButtons": 10,
+          "waiting": 1,
+          "locked": 0,
+          "free": 10,
+          "overflow": 0
+        },
+        {
+          "step": "back-from-page2",
+          "selection": null,
+          "markers": [
+            0,
+            0,
+            0
+          ],
+          "traceButtons": 10,
+          "waiting": 1,
+          "locked": 0,
+          "free": 10,
+          "overflow": 0
+        }
+      ],
+      "csv": {
+        "before": "7c8dff2fbf1a03933ab55daa9f1f237c146e9d0b3504de4e72e6b5925b71f3f3",
+        "during": "7c8dff2fbf1a03933ab55daa9f1f237c146e9d0b3504de4e72e6b5925b71f3f3",
+        "after": "7c8dff2fbf1a03933ab55daa9f1f237c146e9d0b3504de4e72e6b5925b71f3f3",
+        "page1": "81192708be3f1c8dbfbbc03907dd62ffcae70daf2261e9cac908feb7ce97c3d2",
+        "page2": "81192708be3f1c8dbfbbc03907dd62ffcae70daf2261e9cac908feb7ce97c3d2"
+      }
+    }
+  ],
+  "issues": [],
+  "screenshot": "desktop-trace.png",
+  "browser": "Chrome 159.0.8154.113"
+}

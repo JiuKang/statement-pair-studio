@@ -1,0 +1,1277 @@
+{
+  "passed": true,
+  "htmlSha256": "21a6a73d525b1e8ae0941c9a556867b904414a1aa752e4fad626aea51bf2de01",
+  "runs": [
+    {
+      "width": 1280,
+      "states": [
+        {
+          "name": "F1-L1",
+          "count": [
+            2,
+            0,
+            3,
+            0,
+            13
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 5 条 · 入账 15 条"
+        },
+        {
+          "name": "F1-L2",
+          "count": [
+            2,
+            0,
+            3,
+            0,
+            13
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 5 条 · 入账 15 条"
+        },
+        {
+          "name": "F1-R1",
+          "count": [
+            2,
+            0,
+            3,
+            0,
+            13
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 5 条 · 入账 15 条"
+        },
+        {
+          "name": "F1-R2",
+          "count": [
+            2,
+            0,
+            3,
+            0,
+            13
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 5 条 · 入账 15 条"
+        },
+        {
+          "name": "清空",
+          "count": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 0 条 · 入账 0 条"
+        },
+        {
+          "name": "恢复",
+          "count": [
+            2,
+            0,
+            3,
+            0,
+            13
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 5 条 · 入账 15 条"
+        },
+        {
+          "name": "重做",
+          "count": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 0 条 · 入账 0 条"
+        },
+        {
+          "name": "仅左表",
+          "count": [
+            0,
+            0,
+            0,
+            5,
+            0
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 5 条 · 入账 0 条"
+        },
+        {
+          "name": "重建完整样本",
+          "count": [
+            2,
+            0,
+            3,
+            0,
+            13
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 5 条 · 入账 15 条"
+        },
+        {
+          "name": "F2-1",
+          "count": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 3 条"
+        },
+        {
+          "name": "F2-2",
+          "count": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 3 条"
+        },
+        {
+          "name": "F3-追加",
+          "count": [
+            0,
+            0,
+            2,
+            0,
+            2
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 2 条 · 入账 2 条"
+        },
+        {
+          "name": "F3-锁定",
+          "count": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 2 条 · 入账 2 条"
+        },
+        {
+          "name": "F3-撤销",
+          "count": [
+            0,
+            0,
+            2,
+            0,
+            2
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 2 条 · 入账 2 条"
+        },
+        {
+          "name": "E1",
+          "count": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 2 条"
+        },
+        {
+          "name": "E2",
+          "count": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 2 条"
+        },
+        {
+          "name": "E3",
+          "count": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 2 条"
+        },
+        {
+          "name": "超限",
+          "count": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 2 条"
+        },
+        {
+          "name": "N1-追加",
+          "count": [
+            0,
+            0,
+            1,
+            0,
+            4
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 4 条"
+        },
+        {
+          "name": "N1-选定",
+          "count": [
+            0,
+            1,
+            0,
+            0,
+            2
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 4 条"
+        },
+        {
+          "name": "负数与长金额",
+          "count": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 1 条"
+        },
+        {
+          "name": "2016 组候选",
+          "count": [
+            0,
+            0,
+            1,
+            0,
+            64
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 64 条"
+        },
+        {
+          "name": "跨页锁定",
+          "count": [
+            0,
+            1,
+            0,
+            0,
+            62
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 64 条"
+        },
+        {
+          "name": "跨页释放",
+          "count": [
+            0,
+            0,
+            1,
+            0,
+            64
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 64 条"
+        }
+      ]
+    },
+    {
+      "width": 900,
+      "states": [
+        {
+          "name": "F1-L1",
+          "count": [
+            2,
+            0,
+            3,
+            0,
+            13
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 5 条 · 入账 15 条"
+        },
+        {
+          "name": "F1-L2",
+          "count": [
+            2,
+            0,
+            3,
+            0,
+            13
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 5 条 · 入账 15 条"
+        },
+        {
+          "name": "F1-R1",
+          "count": [
+            2,
+            0,
+            3,
+            0,
+            13
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 5 条 · 入账 15 条"
+        },
+        {
+          "name": "F1-R2",
+          "count": [
+            2,
+            0,
+            3,
+            0,
+            13
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 5 条 · 入账 15 条"
+        },
+        {
+          "name": "清空",
+          "count": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 0 条 · 入账 0 条"
+        },
+        {
+          "name": "恢复",
+          "count": [
+            2,
+            0,
+            3,
+            0,
+            13
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 5 条 · 入账 15 条"
+        },
+        {
+          "name": "重做",
+          "count": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 0 条 · 入账 0 条"
+        },
+        {
+          "name": "仅左表",
+          "count": [
+            0,
+            0,
+            0,
+            5,
+            0
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 5 条 · 入账 0 条"
+        },
+        {
+          "name": "重建完整样本",
+          "count": [
+            2,
+            0,
+            3,
+            0,
+            13
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 5 条 · 入账 15 条"
+        },
+        {
+          "name": "F2-1",
+          "count": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 3 条"
+        },
+        {
+          "name": "F2-2",
+          "count": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 3 条"
+        },
+        {
+          "name": "F3-追加",
+          "count": [
+            0,
+            0,
+            2,
+            0,
+            2
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 2 条 · 入账 2 条"
+        },
+        {
+          "name": "F3-锁定",
+          "count": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 2 条 · 入账 2 条"
+        },
+        {
+          "name": "F3-撤销",
+          "count": [
+            0,
+            0,
+            2,
+            0,
+            2
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 2 条 · 入账 2 条"
+        },
+        {
+          "name": "E1",
+          "count": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 2 条"
+        },
+        {
+          "name": "E2",
+          "count": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 2 条"
+        },
+        {
+          "name": "E3",
+          "count": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 2 条"
+        },
+        {
+          "name": "超限",
+          "count": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 2 条"
+        },
+        {
+          "name": "N1-追加",
+          "count": [
+            0,
+            0,
+            1,
+            0,
+            4
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 4 条"
+        },
+        {
+          "name": "N1-选定",
+          "count": [
+            0,
+            1,
+            0,
+            0,
+            2
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 4 条"
+        },
+        {
+          "name": "负数与长金额",
+          "count": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 1 条"
+        },
+        {
+          "name": "2016 组候选",
+          "count": [
+            0,
+            0,
+            1,
+            0,
+            64
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 64 条"
+        },
+        {
+          "name": "跨页锁定",
+          "count": [
+            0,
+            1,
+            0,
+            0,
+            62
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 64 条"
+        },
+        {
+          "name": "跨页释放",
+          "count": [
+            0,
+            0,
+            1,
+            0,
+            64
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 64 条"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "states": [
+        {
+          "name": "F1-L1",
+          "count": [
+            2,
+            0,
+            3,
+            0,
+            13
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 5 条 · 入账 15 条"
+        },
+        {
+          "name": "F1-L2",
+          "count": [
+            2,
+            0,
+            3,
+            0,
+            13
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 5 条 · 入账 15 条"
+        },
+        {
+          "name": "F1-R1",
+          "count": [
+            2,
+            0,
+            3,
+            0,
+            13
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 5 条 · 入账 15 条"
+        },
+        {
+          "name": "F1-R2",
+          "count": [
+            2,
+            0,
+            3,
+            0,
+            13
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 5 条 · 入账 15 条"
+        },
+        {
+          "name": "清空",
+          "count": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 0 条 · 入账 0 条"
+        },
+        {
+          "name": "恢复",
+          "count": [
+            2,
+            0,
+            3,
+            0,
+            13
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 5 条 · 入账 15 条"
+        },
+        {
+          "name": "重做",
+          "count": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 0 条 · 入账 0 条"
+        },
+        {
+          "name": "仅左表",
+          "count": [
+            0,
+            0,
+            0,
+            5,
+            0
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 5 条 · 入账 0 条"
+        },
+        {
+          "name": "重建完整样本",
+          "count": [
+            2,
+            0,
+            3,
+            0,
+            13
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 5 条 · 入账 15 条"
+        },
+        {
+          "name": "F2-1",
+          "count": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 3 条"
+        },
+        {
+          "name": "F2-2",
+          "count": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 3 条"
+        },
+        {
+          "name": "F3-追加",
+          "count": [
+            0,
+            0,
+            2,
+            0,
+            2
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 2 条 · 入账 2 条"
+        },
+        {
+          "name": "F3-锁定",
+          "count": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 2 条 · 入账 2 条"
+        },
+        {
+          "name": "F3-撤销",
+          "count": [
+            0,
+            0,
+            2,
+            0,
+            2
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 2 条 · 入账 2 条"
+        },
+        {
+          "name": "E1",
+          "count": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 2 条"
+        },
+        {
+          "name": "E2",
+          "count": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 2 条"
+        },
+        {
+          "name": "E3",
+          "count": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 2 条"
+        },
+        {
+          "name": "超限",
+          "count": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 2 条"
+        },
+        {
+          "name": "N1-追加",
+          "count": [
+            0,
+            0,
+            1,
+            0,
+            4
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 4 条"
+        },
+        {
+          "name": "N1-选定",
+          "count": [
+            0,
+            1,
+            0,
+            0,
+            2
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 4 条"
+        },
+        {
+          "name": "负数与长金额",
+          "count": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 1 条"
+        },
+        {
+          "name": "2016 组候选",
+          "count": [
+            0,
+            0,
+            1,
+            0,
+            64
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 64 条"
+        },
+        {
+          "name": "跨页锁定",
+          "count": [
+            0,
+            1,
+            0,
+            0,
+            62
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 64 条"
+        },
+        {
+          "name": "跨页释放",
+          "count": [
+            0,
+            0,
+            1,
+            0,
+            64
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 64 条"
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "states": [
+        {
+          "name": "F1-L1",
+          "count": [
+            2,
+            0,
+            3,
+            0,
+            13
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 5 条 · 入账 15 条"
+        },
+        {
+          "name": "F1-L2",
+          "count": [
+            2,
+            0,
+            3,
+            0,
+            13
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 5 条 · 入账 15 条"
+        },
+        {
+          "name": "F1-R1",
+          "count": [
+            2,
+            0,
+            3,
+            0,
+            13
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 5 条 · 入账 15 条"
+        },
+        {
+          "name": "F1-R2",
+          "count": [
+            2,
+            0,
+            3,
+            0,
+            13
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 5 条 · 入账 15 条"
+        },
+        {
+          "name": "清空",
+          "count": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 0 条 · 入账 0 条"
+        },
+        {
+          "name": "恢复",
+          "count": [
+            2,
+            0,
+            3,
+            0,
+            13
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 5 条 · 入账 15 条"
+        },
+        {
+          "name": "重做",
+          "count": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 0 条 · 入账 0 条"
+        },
+        {
+          "name": "仅左表",
+          "count": [
+            0,
+            0,
+            0,
+            5,
+            0
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 5 条 · 入账 0 条"
+        },
+        {
+          "name": "重建完整样本",
+          "count": [
+            2,
+            0,
+            3,
+            0,
+            13
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 5 条 · 入账 15 条"
+        },
+        {
+          "name": "F2-1",
+          "count": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 3 条"
+        },
+        {
+          "name": "F2-2",
+          "count": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 3 条"
+        },
+        {
+          "name": "F3-追加",
+          "count": [
+            0,
+            0,
+            2,
+            0,
+            2
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 2 条 · 入账 2 条"
+        },
+        {
+          "name": "F3-锁定",
+          "count": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 2 条 · 入账 2 条"
+        },
+        {
+          "name": "F3-撤销",
+          "count": [
+            0,
+            0,
+            2,
+            0,
+            2
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 2 条 · 入账 2 条"
+        },
+        {
+          "name": "E1",
+          "count": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 2 条"
+        },
+        {
+          "name": "E2",
+          "count": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 2 条"
+        },
+        {
+          "name": "E3",
+          "count": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 2 条"
+        },
+        {
+          "name": "超限",
+          "count": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 2 条"
+        },
+        {
+          "name": "N1-追加",
+          "count": [
+            0,
+            0,
+            1,
+            0,
+            4
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 4 条"
+        },
+        {
+          "name": "N1-选定",
+          "count": [
+            0,
+            1,
+            0,
+            0,
+            2
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 4 条"
+        },
+        {
+          "name": "负数与长金额",
+          "count": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 1 条"
+        },
+        {
+          "name": "2016 组候选",
+          "count": [
+            0,
+            0,
+            1,
+            0,
+            64
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 64 条"
+        },
+        {
+          "name": "跨页锁定",
+          "count": [
+            0,
+            1,
+            0,
+            0,
+            62
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 64 条"
+        },
+        {
+          "name": "跨页释放",
+          "count": [
+            0,
+            0,
+            1,
+            0,
+            64
+          ],
+          "over": [],
+          "offline": true,
+          "numbers": "账簿 1 条 · 入账 64 条"
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "chrome": "159.0.8154.113",
+  "recordCount": 96
+}
