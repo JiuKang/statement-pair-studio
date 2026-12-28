@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>两份流水的差异清单</title>
+<style>
+:root{
+ --ink:#132540;--sub:#53657c;--rule:#dce4ef;--canvas:#f3f6fb;--blue:#2057ce;
+ --money:"Helvetica Neue",Arial,"PingFang SC",sans-serif;
+ font:14px/1.55 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+ background:var(--canvas);color:var(--ink);font-variant-numeric:tabular-nums;
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,dl,dd,ol{margin:0}
+button,select{font:inherit;font-weight:550;cursor:pointer;color:var(--ink);background:white;border:1px solid #ccd6e3;border-radius:8px;min-height:39px;padding:7px 14px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+button:hover:not(:disabled),select:hover{border-color:#7896c1;background:#f4f8ff;color:#1547ac}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{cursor:default;color:#8796ab;background:#f7f9fc}
+:focus-visible{outline:3px solid #1f70e8;outline-offset:3px}
+button.primary{background:var(--blue);color:white;border-color:var(--blue)}
+button.primary:hover:not(:disabled){background:#153fa5;color:white;border-color:#153fa5}
+.quiet{background:none;border-color:transparent;color:#415674;padding-inline:9px}
+.ico{width:18px;height:18px;flex:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+[data-icon],.flex{display:inline-flex;align-items:center}
+.ico:not(:only-child){margin-right:7px}
+.wrap{width:min(1184px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--rule)}
+.mast,h1,nav,.options,.tools,.sectionhead,.end,.fileline,.overall,.ledgerHead,.pairHead,.pagination,footer{display:flex;align-items:center}
+.mast{height:78px;gap:18px}
+h1{font-size:21px;font-weight:680;letter-spacing:.2px;gap:12px}
+h2{font-size:18px;letter-spacing:.35px;font-weight:650}
+.local{font-size:13px;color:#446558;border-left:1px solid var(--rule);padding-left:18px}
+.local .ico{color:#16806c}
+nav{margin-left:auto;gap:12px}
+.options,.sectionhead,.ledgerHead,.pairHead,.pagination,.end,footer{justify-content:space-between}
+.options{margin:24px 0 18px;gap:12px}
+.scenes{display:flex;padding:4px;background:#e6ecf5;border-radius:10px}
+.scenes button{background:transparent;border:0;min-height:36px;border-radius:7px;color:#415674;padding:5px clamp(13px,1.48vw,22px)}
+.scenes [aria-pressed=true]{background:white;box-shadow:0 1px 4px #20385920;color:#164fca;font-weight:650}
+.tools{gap:10px}
+.tools label{font-size:13px;color:var(--sub)}
+select{font-weight:500;padding-inline:12px 7px}
+.stacked{display:flex;margin-left:8px}
+.stacked button,.tools .quiet{width:40px;padding:0}
+.stacked button:first-child{border-radius:8px 0 0 8px}
+.stacked button+button{border-radius:0 8px 8px 0;margin-left:-1px}
+.summary{background:#152e53;position:relative;isolation:isolate;display:flex;align-items:center;color:#fff;padding:24px 0;border-radius:14px;overflow:hidden}
+#weave{position:absolute;left:0;top:0;bottom:0;width:34%;height:100%;z-index:-1}
+.overall{width:30%;gap:17px;padding-left:3%}
+.ring{width:66px;height:66px}
+.ring circle{stroke-width:6;fill:none;stroke:#455f83}
+.ring #arc{stroke:#64dfc2;transform-origin:35px 35px;transform:rotate(-90deg)}
+.ring text{font:650 16px var(--money);fill:white}
+#progress{font-size:18px;font-weight:600}
+#numbers{color:#d0dced;margin-top:3px;font-size:13px}
+dl{display:grid;grid-template-columns:repeat(5,1fr);width:70%;padding-right:1%}
+dl div{padding-left:clamp(18px,2.6vw,42px);border-left:1px solid #ffffff30}
+dt{color:#d9e3f2;font-size:13px}
+dt .ico{width:16px;height:16px}
+dd{font:550 29px/1.15 var(--money);margin-top:4px}
+#later:not(.zero){color:#ffcd76}
+#fixed:not(.zero),#auto:not(.zero){color:#80e7d1}
+.paper{border:1px solid var(--rule);border-radius:14px;background:white;box-shadow:0 2px 4px #26497704;margin-top:18px;padding:0 26px}
+.sectionhead{gap:10px;padding:20px 0 16px}
+.legend{display:flex;gap:21px;color:var(--sub);font-size:12px}
+.exact{--tone:#2460ce;--pale:#eaf2ff}
+.split{--tone:#067966;--pale:#e4f6f1}
+.later{--tone:#a65806;--pale:#fff2d9}
+.fixed{--tone:#7147bb;--pale:#f1ecff}
+.open{--tone:#59687d;--pale:#e6ebf3}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend span:before{content:'';width:23px;border-top:2px solid var(--tone)}
+.legend .later:before{border-top-style:dashed}
+.legend .fixed:before{border-width:3px;border-top-style:double}
+.advice{width:100%;padding:11px 15px;background:#f0f5ff;color:#264f92;border-radius:8px;line-height:1.55;font-size:13px}
+.advice .ico{color:#3467b9;margin-right:9px}
+.headings,.match{display:grid;grid-template-columns:minmax(0,28fr) minmax(120px,16fr) minmax(0,56fr);align-items:center}
+.headings{color:var(--sub);font-size:13px;margin:21px 0 12px;font-weight:550}
+.headings span:nth-child(2){text-align:center}
+.headings .ico{width:16px;height:16px}
+#matches{padding-bottom:24px}
+.match+.match{border-top:1px solid var(--rule);padding-top:20px;margin-top:20px}
+.left{padding:19px 21px;background:#f7f9fd;border:1px solid #d6e0ee;border-radius:11px;position:relative;min-width:0}
+.left:before{position:absolute;content:'';left:-1px;top:18px;height:22px;width:4px;border-radius:0 3px 3px 0;background:var(--tone)}
+b,.code{font-weight:600}
+.code{font:600 15px var(--money);letter-spacing:.35px}
+.badge{font-size:12px;font-weight:600;padding:3px 9px;color:var(--tone);background:var(--pale);border-radius:6px}
+.amount{font:600 clamp(23px,2.35vw,33px)/1.2 var(--money);letter-spacing:-.65px;margin:13px 0 7px;overflow-wrap:anywhere}
+.amount small{font-size:.68em;margin-right:4px}
+.date,.ref,.meta,.detail{font-size:13px;color:var(--sub)}
+.meta{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.detail{display:flex;justify-content:space-between;gap:4px;border-top:1px solid var(--rule);padding-top:11px;margin-top:13px}
+.detail b{color:var(--tone)}
+.connector{position:relative;align-self:stretch;color:var(--tone);display:grid;place-items:center}
+.connector svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.connector span{z-index:1;font-size:12px;font-weight:600;background:white;padding:2px 8px;border-radius:6px}
+.right{display:grid;gap:12px;min-width:0}
+.candidate{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:17px;border:1px solid #d4dfea;border-radius:11px;position:relative;padding:12px 16px;min-width:0}
+.candidate:has(button:focus-visible){border-color:#739eef;box-shadow:0 1px 6px #2456aa12}
+@media(hover:hover){.candidate:has(button:hover){border-color:#739eef;box-shadow:0 1px 6px #2456aa12}}
+.pairHead{gap:9px;justify-content:start;color:#374d6b;font-size:12px;font-weight:600}
+.pairHead span:first-child{color:var(--tone)}
+.stack{display:grid;gap:6px;min-width:0}
+.stack .part{display:grid;grid-template-columns:.83fr 1.2fr minmax(85px,1fr);gap:8px;align-items:center}
+.part .code{font-size:14px}
+.value{font:600 17px/1.4 var(--money);text-align:right}
+.stack .part+.part{border-top:1px dashed var(--rule);padding-top:6px}
+.choice button{color:#1b53c3;border-color:#bfd2f5;background:#f2f6ff;font-size:13px}
+.choice button:hover:not(:disabled){background:var(--blue);color:white}
+.choice .ico{width:16px;height:16px}
+.fixed .choice button{color:var(--tone);background:var(--pale);border-color:#d8caf8}
+.choice{text-align:center;min-width:106px}
+.confirmed{color:var(--tone);font-size:13px}
+.empty{background:#f7f9fc;border-radius:9px;padding:20px;color:var(--sub);text-align:center}
+.pagination{font-size:13px;color:var(--sub)}
+.pagination button{min-height:34px}
+#freeN{margin-left:10px;display:inline-block;font:600 14px var(--money);background:#edf1f7;color:#475c78;border-radius:7px;padding:3px 8px;vertical-align:2px}
+.subtotal{font-size:13px;color:var(--sub)}
+.subtotal b{font:600 18px var(--money);color:var(--ink);margin-left:5px}
+.tableHead,#unclaimed .part{display:grid;grid-template-columns:1fr 1.25fr 1fr 1.6fr 1fr;align-items:center;padding:12px 17px;gap:8px}
+.tableHead{background:#f3f6fa;padding-block:10px;color:var(--sub);font-size:13px;border-radius:7px}
+.tableHead span:last-child{text-align:right}
+#unclaimed .part+.part{border-top:1px solid #e7ebf1}
+#unclaimed .value{font-size:15px}
+#unclaimed{padding-bottom:10px}
+.linked{font-size:13px;color:#485e79;overflow-wrap:anywhere}
+.loose{color:#955512}
+footer{font-size:12px;color:var(--sub);padding:18px 0 28px;gap:12px;flex-wrap:wrap}
+footer .ico{width:15px;height:15px}
+#msg{position:fixed;z-index:5;bottom:20px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;background:var(--ink);border-radius:9px;color:white;box-shadow:0 4px 17px #152e5326;pointer-events:none}
+#msg:not(:empty){padding:12px 20px}
+#msg.bad{background:#8d390c}
+dialog{width:min(520px,94vw);max-height:88dvh;color:inherit;border:0;border-radius:16px;box-shadow:0 12px 50px #14233825;padding:0 24px 23px}
+dialog::backdrop{background:#14294665}
+dialog .sectionhead{padding:14px 0;border-bottom:1px solid var(--rule);margin-bottom:15px}
+dialog p,dialog ol{line-height:1.8;color:#415775;font-size:14px}
+dialog h3{font-size:15px;margin:13px 0 3px}
+dialog ol{padding:0;list-style:none}
+dialog li{padding-top:8px}
+dialog li time{font:13px var(--money);padding-right:13px}
+.fileline{padding:16px 0;border-bottom:1px solid var(--rule);gap:5px}
+.fileline b{margin-right:auto}
+.fileline .quiet{color:var(--blue)}
+.format{margin:15px 0;color:var(--sub);font-size:13px}
+.end{margin-top:16px}
+#fileStatus{color:#116c54;font-weight:550}
+#fileStatus.bad{color:#a23b16}
+@media(max-width:1080px){
+ .wrap{width:94%}.paper{padding-inline:20px}.overall{gap:10px;padding-left:2%}
+ dl div{padding-left:14%}.left{padding:16px 14px}.left:before{top:16px}
+ .candidate{padding:12px;column-gap:12px}.choice button{padding-inline:11px}
+ .stack .part{grid-template-columns:.8fr 1.2fr auto}.choice{min-width:96px}
+ .legend{gap:14px}.tools{gap:6px}.stacked{margin-left:2px}
+}
+@media(max-width:940px){
+ .mast{gap:10px}.local{padding-left:10px}.overall{width:29%;padding-left:2%}dl{width:71%}
+ dl div{padding-left:11%}dt .ico{display:none}.ring{width:54px;height:54px}
+ #progress{font-size:16px}.stack .part{grid-template-columns:46px 1fr auto;gap:4px}
+ .stack .date{font-size:12px}.value{font-size:15px}.stack .code{font-size:13px}
+ .candidate{column-gap:8px}.scenes button{padding-inline:10px}.tools label .ico{display:none}
+ .amount{font-size:22px}.meta{font-size:12px}.match,.headings{grid-template-columns:minmax(0,29fr) 108px minmax(0,56fr)}
+}
+@media(max-width:840px){
+ .wrap{width:94%;max-width:680px}.wide,.local,.headings,.legend{display:none}
+ .mast{height:66px}nav{gap:7px}nav button{padding-inline:11px}
+ .options{flex-wrap:wrap;gap:10px;margin:16px 0 12px}
+ .scenes,.tools{width:100%}.scenes button{flex:auto;min-height:40px}
+ .stacked{margin-left:auto}.tools label .ico{display:block}
+ .summary{padding:16px;display:block}.overall{width:100%;padding:0;gap:12px}
+ .overall>div{flex:1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+ #weave{width:85%}.ring{width:46px;height:46px}.ring text{font-size:20px}
+ #numbers{margin:0}.paper{margin-top:13px;padding:0 18px}
+ dl{width:100%;padding:14px 0 0;margin-top:12px;border-top:1px solid #ffffff30}
+ dl div{padding:0;text-align:center}dl div:first-child{border:0}
+ dd{font-size:23px;margin-top:3px}dt{font-size:12px}
+ .sectionhead{padding:16px 0 13px}.advice{margin-bottom:15px;padding:10px 12px}
+ .match{display:block}.left{padding:14px 16px}
+ .connector{height:48px}.connector span{background:#fff}
+ .amount{font-size:27px;margin:4px 0 3px}.detail{margin-top:8px;padding-top:8px}.meta{font-size:13px}
+ .candidate{padding:12px 14px;column-gap:14px}.stack .part{grid-template-columns:1fr 1.2fr 1fr;gap:6px}
+ .stack .date{font-size:13px}.stack .code{font-size:14px}.value{font-size:16px}
+ .choice button,.tools button,select,.fileline button,.pagination button{min-height:44px}
+ .choice button{padding-inline:13px}.choice{min-width:0}
+ #matches{padding-bottom:17px}.tableHead,#unclaimed .part{padding-inline:8px;grid-template-columns:1fr 1.35fr .85fr 1.4fr 1fr}
+}
+@media(max-width:570px){
+ .wrap{width:calc(100% - 28px)}
+ .mast{height:60px;gap:4px}h1{font-size:16px;gap:7px;letter-spacing:0}.mark{width:30px;height:30px}
+ nav{gap:4px}nav button,nav .quiet{width:40px;min-height:40px;font-size:0;padding:0}
+ nav .ico:not(:only-child){margin:0}nav .ico{width:19px;height:19px}nav .quiet span{display:none}
+ .scenes button{font-size:13px;padding:5px 6px;min-height:38px}.tools{gap:6px}
+ .tools label{font-size:13px}.tools label .ico{display:none}select{font-size:13px;padding-left:6px}
+ .summary{padding:13px 7px;border-radius:12px}.overall{padding:0 7px;gap:8px}.ring{width:41px;height:41px}
+ #progress{font-size:14px}#numbers{font-size:12px}dt{font-size:11px}dd{font-size:20px}
+ dl{padding:11px 0 0;margin-top:10px}
+ .paper{padding:0 13px;border-radius:11px}.sectionhead{padding:14px 0 11px}h2{font-size:16px}
+ .left{padding:11px 14px}.left:before{top:11px}
+ .advice{align-items:flex-start;font-size:12px;padding:9px;margin-bottom:12px}.advice .ico{width:16px}
+ .connector{height:40px}.amount{font-size:24px;margin:3px 0}.detail,.meta{font-size:12px}
+ .candidate{padding:11px 12px;display:flex;flex-direction:column;gap:9px;align-items:stretch}
+ .pairHead{font-size:12px;justify-content:space-between}
+ .stack .part{grid-template-columns:.73fr 1fr auto}.stack .date{font-size:12px}
+ .choice button{width:100%;min-height:42px}.right{gap:10px}
+ .tableHead{display:none}#unclaimed .part{grid-template-columns:52px 1fr auto;gap:4px 8px;padding:10px 0}
+ #unclaimed .linked{grid-column:2;grid-row:2;font-size:12px}
+ #unclaimed .value{grid-row:1/3;grid-column:3}
+ #unclaimed .date,#unclaimed .ref{font-size:12px}
+ #unclaimed .date{grid-row:1;grid-column:2}
+ #unclaimed .ref{grid-row:2;grid-column:1;justify-self:start}
+ .subtotal b{font-size:16px}footer{gap:6px}
+ dialog{padding-inline:16px}.fileline button{padding-inline:8px;font-size:13px}
+}
+@media(max-width:380px){
+ .wrap{width:calc(100% - 18px)}.mark{width:25px;height:25px}h1{font-size:15px;gap:5px}
+ nav button,nav .quiet{width:35px;min-height:37px}
+ .scenes button{font-size:12px;padding-inline:3px}
+ .stacked button,.tools .quiet{width:36px}.tools{gap:4px}
+ .summary{padding-inline:4px}.overall{padding:0 5px}
+ dt{font-size:10px}.paper{padding-inline:10px}
+ #unclaimed .part{grid-template-columns:48px 1fr auto;gap:3px 6px}
+ #unclaimed .ref{grid-column:1;grid-row:2;justify-self:start}
+ #unclaimed .linked{grid-column:2;grid-row:2}
+ .fileline .ico{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* 文字节点旁留出图标间距，纯图标按钮保持居中。 */
+[data-icon].local .ico,.tools label .ico,dt .ico,.headings .ico,.choice .ico,.fileline .ico,footer .ico{margin-right:6px}
+dt{display:flex;align-items:center}
+.connector{z-index:1;pointer-events:none}
+.stack .date em{font-style:normal;font-size:11px;margin-left:6px;color:#597390}
+.stack .part{grid-template-columns:minmax(42px,.76fr) minmax(102px,1.5fr) minmax(82px,auto)}
+.stack .value{font-variant-numeric:tabular-nums}
+@media(max-width:1080px){
+ .stack .date em{display:none}
+ .stack .part{grid-template-columns:minmax(42px,.76fr) minmax(74px,1fr) auto}
+ .stack .value{font-size:14px}
+}
+@media(min-width:841px) and (max-width:975px){
+ .candidate.big .choice{grid-column:1/-1;margin-top:6px}
+ .candidate.big{grid-template-columns:minmax(0,1fr)}
+ .ledgerHead{gap:4px;flex-wrap:wrap}
+}
+@media(max-width:840px){
+ dt{justify-content:center}
+ .stack .date em{display:inline}
+}
+@media(min-width:571px) and (max-width:640px){
+ .stack .date em{display:none}
+}
+@media(max-width:570px){
+ .stack .value{font-size:16px}
+ .stack .part{grid-template-columns:45px 1fr auto}
+ .stack .date em{margin-left:4px}
+ .linked:not(.loose):before{content:'候选 · '}
+ .stack .part.large .date em{display:none}
+}
+@media(max-width:380px){
+ .stack .date em{display:none}
+ .stack .part.large .value{font-size:14px}
+}
+.impact{color:#874408;font-size:12px;background:#fff6e9;border-radius:5px;padding:6px 9px;margin-top:2px}
+.linked button{background:transparent;color:#1b52c2;font:550 14px var(--money);padding:3px 7px;min-height:29px;border:0;text-decoration:underline;text-decoration-color:#a6bfe9;text-underline-offset:4px;margin-left:-5px;margin-right:7px}
+.linked button:hover:not(:disabled){background:#e7efff}
+.linked summary{cursor:pointer}
+.traceNote{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;color:#1a4aa7;font-size:13px;padding-top:8px;border-top:1px solid #cbdbff;margin-top:9px}
+.traceNote button{background:#fff;color:#2057ce;border-color:#aec6ef;min-height:34px;padding:5px 10px;font-size:13px}
+.candidate.traced{background:#f4f8ff;border-color:#789fe8;outline:2px solid #7da3f0;outline-offset:2px}
+.stack .part.highlight{background:#dce9ff;border-radius:4px;box-shadow:0 0 0 3px #dce9ff}
+@media(max-width:840px){
+ .linked button{min-height:38px;min-width:48px}
+ .traceNote button{min-height:40px}.traceNote{font-size:12px;margin-top:0}
+}
+@media(max-width:570px){
+ #unclaimed .part{row-gap:0}
+ .linked:not(.loose):before{content:''}
+ .linked summary{font-size:12px}
+ .linked button{margin-right:2px}
+}
+
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap mast">
+  <h1><svg class="mark" width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+   <rect width="40" height="40" rx="11" fill="#2057ce"/>
+   <path d="M8 12h7c5 0 6 16 11 16h6M8 28h7c5 0 6-16 11-16h6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+   <circle cx="30" cy="12" r="4" fill="#6ce5cb"/><circle cx="10" cy="28" r="4" fill="#6ce5cb"/>
+  </svg>两份流水的差异清单</h1>
+  <span class="local" data-icon="shield">离线模拟</span>
+  <nav aria-label="文件和说明">
+   <button class="quiet" data-dialog="help" data-icon="help" title="使用说明" aria-label="使用说明"><span>说明</span></button>
+   <button aria-label="导入模拟流水" title="导入模拟流水" data-dialog="importer" data-icon="upload">导入<span class="wide">模拟流水</span></button>
+   <button id="export" aria-label="导出差异清单" title="导出差异清单" class="primary" data-icon="download">导出<span class="wide">差异清单</span></button>
+  </nav>
+ </div>
+</header>
+<main class="wrap">
+ <section class="options" aria-label="核对条件">
+  <div class="scenes" role="group" aria-label="载入样本">
+   <button data-scene="0">唯一拆分</button>
+   <button data-scene="1" aria-pressed="true">两组同额</button>
+   <button data-scene="2">争用同一笔</button>
+   <button data-scene="3">完整样本</button>
+  </div>
+  <div class="tools">
+   <label for="days" data-icon="calendar">日期范围</label>
+   <select id="days"><option value="0">仅同日</option><option value="1" selected>前后 1 天</option><option value="2">前后 2 天</option></select>
+   <div class="stacked"><button id="undo" data-icon="undo" aria-label="撤销" title="撤销" disabled></button><button id="redo" data-icon="redo" aria-label="重做" title="重做" disabled></button></div>
+   <button class="quiet" data-dialog="journal" data-icon="history" title="操作记录" aria-label="操作记录"></button>
+  </div>
+ </section>
+ <section class="summary" aria-label="当前核对概况">
+  <svg id="weave" aria-hidden="true" viewBox="0 0 440 110" preserveAspectRatio="none"></svg>
+  <div class="overall">
+   <svg viewBox="0 0 70 70" class="ring" aria-hidden="true"><circle cx="35" cy="35" r="30"/><circle id="arc" cx="35" cy="35" r="30" pathLength="100" stroke-dasharray="0 100"/><text id="percent" x="35" y="41" text-anchor="middle"></text></svg>
+   <div><strong id="progress"></strong><div id="numbers"></div></div>
+  </div>
+  <dl>
+   <div><dt data-icon="check">自动匹配</dt><dd id="auto"></dd></div>
+   <div><dt data-icon="lock">人工锁定</dt><dd id="fixed"></dd></div>
+   <div><dt data-icon="clock">待确认</dt><dd id="later"></dd></div>
+   <div><dt data-icon="search">待查账簿</dt><dd id="open"></dd></div>
+   <div><dt data-icon="bank">未占用入账</dt><dd id="loose"></dd></div>
+  </dl>
+ </section>
+ <section class="paper main" aria-labelledby="mainTitle">
+  <div class="sectionhead">
+   <h2 id="mainTitle">逐笔核对</h2>
+   <div class="legend"><span class="exact">同号同额</span><span class="split">唯一拆分</span><span class="later">待确认</span><span class="fixed">人工锁定</span></div>
+  </div>
+  <div class="advice" data-icon="info"><span id="reason"></span></div>
+  <div class="headings"><span data-icon="book">内部账簿</span><span>匹配关系</span><span data-icon="bank">入账记录</span></div>
+  <div id="matches"></div>
+ </section>
+ <section class="paper pool" aria-labelledby="freeTitle">
+  <div class="sectionhead"><h2 id="freeTitle">未占用入账<span id="freeN"></span></h2><div class="subtotal">净额 <b id="freeTotal"></b></div></div>
+  <div class="tableHead"><span>入账号</span><span>入账日期</span><span>交易号</span><span>关联账簿 · 点击定位</span><span>金额（元）</span></div>
+  <div id="unclaimed"></div>
+ </section>
+ <footer><span data-icon="shield">仅使用虚构流水 · 金额单位为人民币元</span><span>更换样本会重置数据，可撤销。刷新页面后恢复初始样本。</span></footer>
+</main>
+<div id="msg" role="status" aria-atomic="true"></div>
+<dialog id="importer" aria-labelledby="importTitle">
+ <div class="sectionhead"><h2 id="importTitle">导入模拟流水</h2><button class="quiet" data-close data-icon="close" aria-label="关闭"></button></div>
+ <p>只选虚构数据。每次向一侧追加一份 CSV，同编号同内容会跳过，内容冲突则整批退回。</p>
+ <div class="fileline"><b>内部账簿</b><button class="quiet" data-download="L">下载样表</button><button data-file="L" data-icon="upload">导入账簿</button></div>
+ <div class="fileline"><b>入账记录</b><button class="quiet" data-download="R">下载样表</button><button data-file="R" data-icon="upload">导入入账</button></div>
+ <input type="file" id="fileL" accept=".csv,text/csv" hidden><input type="file" id="fileR" accept=".csv,text/csv" hidden>
+ <div class="format">UTF-8，每侧最多 64 行，每个文件最多 40,000 字节。使用样表列名，金额为非零整数分。入账为正，冲正为负且需填写交易号。</div>
+ <p id="fileStatus" role="status"></p>
+ <div class="end"><button id="empty" class="quiet">清空两侧</button><button class="primary" data-close>返回核对</button></div>
+</dialog>
+<dialog id="journal" aria-labelledby="logTitle">
+ <div class="sectionhead"><h2 id="logTitle">操作记录</h2><button class="quiet" data-close data-icon="close" aria-label="关闭"></button></div>
+ <p>按最近操作排列，保留本次打开页面后的最近 35 条。</p><ol id="log"></ol>
+</dialog>
+<dialog id="help" aria-labelledby="helpTitle">
+ <div class="sectionhead"><h2 id="helpTitle">核对方法</h2><button class="quiet" data-close data-icon="close" aria-label="关闭"></button></div>
+ <h3>先找同号，再找拆分</h3>
+ <p>有交易号时，编号、金额、类型要一致。无号的正数账簿只尝试两笔无号入账，金额按分相加。每笔与账簿日期的距离都要在选定范围内。负数冲正单独按号核对。</p>
+ <h3>两组都对，选哪组？</h3>
+ <p>在「两组同额」中，40 + 60 与 30 + 70 都是 100 元。只有取得额外依据后才锁定一组。若两条账簿争用同笔入账，即使各只有一组也保留人工选择。</p>
+ <h3>从入账反查</h3>
+ <p>在未占用入账里点蓝色账簿号，即可查看包含该笔入账的第一组候选。点「返回清单」回到原行。反查只做定位，导出内容保持不变。</p>
+ <h3>怎样回退？</h3>
+ <p>解除锁定会释放对应入账并重算。撤销和重做会恢复数据、锁定及日期范围。改变日期范围与锁定冲突时，先解除相应锁定。重新载入当前样本可重置，操作可撤销。</p>
+ <h3>怎样读差异清单？</h3>
+ <p>导出的 CSV 按分记录金额，含每条账簿与每条未占用入账。差额留空表示尚未核定。exact 为同号同额，split 为唯一拆分，fixed 为锁定，later 为待确认，open 为待查，free 为未占用。待确认的候选仍属于未占用。</p>
+ <p>用 Tab 移动，Enter 或空格操作按钮，Esc 关闭弹窗。断网可用，数据只在本页保留。</p>
+</dialog>
+<script type="text/plain" id="leftCsv">id,reference,day,cents,type
+L001,,2026-11-02,10000,sale
+L002,,2026-11-08,20000,sale
+L003,,2026-11-15,18000,sale
+L004,T401,2026-11-18,8520,sale
+L005,T402,2026-11-20,-900,reversal</script>
+<script type="text/plain" id="rightCsv">id,reference,day,cents,type
+R001,,2026-11-02,4000,sale
+R002,,2026-11-03,6000,sale
+R003,,2026-11-02,3000,sale
+R004,,2026-11-03,7000,sale
+R005,,2026-11-08,8000,sale
+R006,,2026-11-09,12000,sale
+R007,,2026-11-08,9000,sale
+R008,,2026-11-09,11000,sale
+R009,,2026-11-15,6500,sale
+R010,,2026-11-16,11500,sale
+R011,,2026-11-15,7500,sale
+R012,,2026-11-16,10500,sale
+R013,T401,2026-11-18,8520,sale
+R014,T402,2026-11-20,-900,reversal
+R015,,2026-11-24,1000,sale</script>
+<script id="engine">
+'use strict';
+const Reconcile=(()=>{
+ const header='id,reference,day,cents,type',dayMs=86400000;
+ function merge(old,source,side){
+  if(!['L','R'].includes(side))throw Error('未知数据侧');
+  if(typeof source!=='string'||source.length>40000)throw Error('CSV 过大，请使用模拟数据。');
+  const data=source.replace(/^\ufeff/,'').replace(/(?:\r?\n)+$/,'').split(/\r?\n/);
+  if(data.shift()!==header||!data.length)throw Error('列名或内容不匹配，请按模拟表格式导入。');
+  const byId=new Map(old.map(r=>[r.id,r]));let duplicate=0;
+  for(const [i,line] of data.entries()){
+   const cols=line.split(','),[id,ref,day,amt,type]=cols;
+   const fail=m=>{throw Error('第 '+(i+2)+' 行'+m+'。本批未导入。')};
+   if(cols.length!==5||!new RegExp('^'+side+'[0-9]{3}$').test(id)||!/^(?:T[0-9]{3})?$/.test(ref))fail('模拟编号或列数有误');
+   const date=Date.parse(day+'T00:00:00Z');
+   if(day.startsWith('0000')||!/^\d{4}-\d\d-\d\d$/.test(day)||!Number.isFinite(date)||new Date(date).toISOString().slice(0,10)!==day)fail('日期无效');
+   if(!/^-?[1-9]\d{0,7}$/.test(amt))fail('金额须为非零整数分，最多八位数');
+   const cents=Number(amt);
+   if(!((type==='sale'&&cents>0)||(type==='reversal'&&cents<0&&ref)))fail('冲正须带交易号且为负数，普通入账须为正数');
+   const item=Object.freeze({id,ref,day,cents,type,time:date/dayMs,key:line}),prior=byId.get(id);
+   if(prior){if(prior.key!==item.key)fail('的 '+id+' 与已有记录内容冲突');duplicate++;continue}
+   byId.set(id,item);if(byId.size>64)fail('超出 64 行上限');
+  }
+  return {rows:[...byId.values()],added:byId.size-old.length,duplicate};
+ }
+ const key=items=>items.map(r=>r.id).sort().join('+');
+ function candidates(l,rs,w){
+  const avail=rs.filter(r=>Math.abs(l.time-r.time)<=w&&r.type===l.type&&l.ref===r.ref);
+  if(l.ref)return avail.filter(r=>r.cents===l.cents).map(r=>[r]);
+  const groups=[];
+  for(let i=0;i<avail.length;i++)for(let j=i+1;j<avail.length;j++){
+   const x=avail[i],y=avail[j];if(x.cents+y.cents===l.cents)groups.push([x,y]);
+  }
+  return groups;
+ }
+ function calculate(s){
+  if(!Number.isInteger(s.days)||s.days<0||s.days>2)throw Error('日期偏差无效');
+  const claimed=new Set(),assigned=new Set(),left=new Set(s.left.map(x=>x.id));
+  if(Object.keys(s.locks).some(k=>!left.has(k)))throw Error('锁定行已不存在');
+  const all=s.left.map(l=>({l,all:candidates(l,s.right,s.days),locked:s.locks[l.id]}));
+  for(const row of all)if(row.locked){
+   const found=row.all.find(g=>key(g)===row.locked);
+   if(!found||found.some(r=>claimed.has(r.id)))throw Error(row.l.id+' 与人工锁定冲突，已保留原日期范围。请先解除锁定。');
+   for(const r of found)claimed.add(r.id);
+  }
+  const uses=new Map();
+  for(const row of all){
+   row.options=row.locked?row.all.filter(g=>key(g)===row.locked):row.all.filter(g=>g.every(r=>!claimed.has(r.id)));
+   if(!row.locked)for(const group of row.options)for(const r of group){
+    if(!uses.has(r.id))uses.set(r.id,new Set());uses.get(r.id).add(row.l.id)
+   }
+  }
+  const counts={auto:0,fixed:0,later:0,open:0};
+  for(const row of all){
+   const unique=row.options.length===1&&row.options[0].every(r=>uses.get(r.id)?.size===1);
+   const kind=row.locked?'fixed':!row.options.length?'open':unique?'auto':'later';
+   counts[kind]++;row.kind=kind;
+   row.chosen=kind==='auto'||kind==='fixed'?row.options[0]:null;
+   row.diff=row.chosen?row.l.cents-row.chosen.reduce((n,r)=>n+r.cents,0):null;
+   if(row.chosen)for(const r of row.chosen){
+    if(assigned.has(r.id))throw Error('入账编号重复占用');assigned.add(r.id);
+   }
+  }
+  return {all,counts,free:s.right.filter(r=>!assigned.has(r.id)),claimed,assigned};
+ }
+ function lock(s,id,path){
+  const row=calculate(s).all.find(o=>o.l.id===id);
+  if(!row||row.kind!=='later'||!row.options.some(o=>key(o)===path))throw Error('候选已失效或已被其他行占用。');
+  const next={...s,locks:{...s.locks,[id]:path}};calculate(next);return next;
+ }
+ function unlock(s,id){const n={...s.locks};delete n[id];return {...s,locks:n}}
+ function preset(l,r,j){
+  const a=merge([],l,'L').rows,b=merge([],r,'R').rows;
+  const left=j===3?a:j===2?merge(a.slice(0,1),header+'\nL011,,2026-11-02,10000,sale','L').rows:a.slice(0,1);
+  const right=j===3?b:b.slice(0,j===1?4:2);
+  return {left,right,days:1,locks:{},j};
+ }
+ 
+ // 直接导出本次计算快照。未决差额保持空值，未占用入账只列一次。
+ function exportCsv(snapshot){
+  const rows=['ledger_id,bank_ids,method,ledger_cents,matched_cents,difference_cents,alternatives'];
+  for(const row of snapshot.all){
+   const g=row.chosen, method=row.kind==='auto'?(g.length===1?'exact':'split'):row.kind;
+   rows.push([row.l.id,g?key(g):'',method,row.l.cents,g?row.l.cents-row.diff:'',row.diff??'',row.options.length].join(','));
+  }
+  for(const r of snapshot.free)rows.push(['',r.id,'free','',r.cents,'',''].join(','));
+  return rows.join('\r\n')+'\r\n';
+ }
+ return {exportCsv,merge,key,candidates,calculate,lock,unlock,preset};
+})();
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), M=Reconcile;
+const leftCsv=$('leftCsv').textContent, rightCsv=$('rightCsv').textContent;
+const scenes=['唯一拆分','两组同额','争用同一笔','完整样本'];
+const paths={
+ shield:'M12 3 4 6v6q0 6 8 10 8-4 8-10V6ZM8.5 12l2.5 2.5 4.5-5',
+ history:'M3 5v5h5M3 10a9 9 0 1 1 2 8M12 7v5l3 2',
+ calendar:'M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M8 14h1m3 0h1m3 0h1',
+ upload:'M4 15v5h16v-5M12 16V3m-5 5 5-5 5 5',
+ download:'M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5',
+ undo:'M9 5 3 11l6 6M3 11h11q7 0 7 8',
+ redo:'M15 5l6 6-6 6m6-6H10q-7 0-7 8',
+ book:'M5 19V5q0-2 2-2h12v18H7a2 2 0 1 1 0-4h12M9 8h6',
+ bank:'M2 9 12 3 22 9ZM3 21h18M5 18v-6m5 6v-6m4 6v-6m5 6v-6',
+ lock:'M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3m-4 5v2',
+ unlock:'M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0m-4 8v2',
+ search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6',
+ close:'M5 5l14 14M19 5 5 19'
+};
+const ring='M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0Z';
+Object.assign(paths,{info:ring+'M12 11v5m0-9v.5',clock:ring+'M12 6v6l4 2',check:ring+'M8 12l3 3 5-6',help:ring+'M9 9a3 3 0 1 1 4 2.8q-1 .3-1 2M12 17v.1'});
+function svgNode(tag,attrs){
+ const n=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);
+ return n;
+}
+function icon(el,key){
+ const n=svgNode('svg',{class:'ico',viewBox:'0 0 24 24','aria-hidden':'true'});
+ n.append(svgNode('path',{d:paths[key]}));el.prepend(n);
+}
+document.querySelectorAll('[data-icon]').forEach(el=>icon(el,el.dataset.icon));
+for(let i=0;i<22;i++){
+ $('weave').append(svgNode('path',{d:'M-30 '+(32+i*4)+'C 90 '+(5+i*2)+' 169 '+(242-i*4)+' 385 '+(108+i*2),fill:'none',stroke:'#6ab0f3','stroke-opacity':'.14','stroke-width':'.8'}));
+}
+function put(parent,tag,cls,text){
+ const el=document.createElement(tag);el.className=cls;
+ if(text!==undefined)el.textContent=text;
+ parent.append(el);return el;
+}
+function button(parent,label,fn,glyph){
+ const el=put(parent,'button','',label);
+ if(glyph)icon(el,glyph);
+ el.onclick=fn;return el;
+}
+const fmt=new Intl.NumberFormat('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const amount=c=>fmt.format(Math.abs(c)/100);
+const money=c=>(c<0?'−':'')+'¥'+amount(c);
+const sum=rows=>rows.reduce((n,r)=>n+r.cents,0);
+const labels={auto:'自动匹配',fixed:'人工锁定',later:'待确认',open:'待查'};
+let state=M.preset(leftCsv,rightCsv,1), snapshot=M.calculate(state);
+let revision=0,timer,readId=0;
+const past=[],future=[],log=[];
+function note(text){
+ log.unshift([new Date().toLocaleTimeString('zh-CN',{hour12:false,timeZone:'Asia/Shanghai'}),text]);
+ if(log.length>35)log.pop();
+}
+function message(text,bad=false){
+ clearTimeout(timer);$('msg').textContent=text;$('msg').classList.toggle('bad',bad);
+ timer=setTimeout(()=>$('msg').textContent='',bad?6500:3000);
+}
+function apply(next,view,what){
+ state=next;snapshot=view;revision++;render();note(what);message(what);
+}
+function change(next,what){
+ // 先校验整批输入和所有锁定，再更新历史与界面。
+ const view=M.calculate(next);
+ past.push({state,what});if(past.length>80)past.shift();
+ future.length=0;apply(next,view,what);
+}
+function restore(from,to,verb){
+ if(!from.length)return;
+ const last=from.pop();
+ to.push({state,what:last.what});apply(last.state,M.calculate(last.state),verb+last.what);
+}
+function tryChange(fn){
+ try{fn()}catch(e){$('days').value=state.days;message(e.message,true)}
+}
+function part(area,r){
+ const el=put(area,'div','part');el.dataset.id=r.id;
+ put(el,'b','code',r.id);put(el,'span','date',r.day);
+ put(el,'span','value',money(r.cents));return el;
+}
+function relation(row,style,bridge,area){
+ bridge.replaceChildren();
+ const caption={later:row.options.length>1?row.options.length+' 组待选':'多行争用',fixed:'人工锁定',exact:'同号同额',split:'唯一拆分',open:'暂无匹配'}[style];
+ const svg=svgNode('svg',{'aria-hidden':true});bridge.append(svg);put(bridge,'span','',caption);
+ if(style==='open')return;
+ const narrow=matchMedia('(max-width:840px)').matches;
+ const box=bridge.getBoundingClientRect(),w=box.width,h=box.height;
+ const ends=narrow?[h]:Array.from(area.querySelectorAll('.candidate'),n=>{const b=n.getBoundingClientRect();return b.top+b.height/2-box.top});
+ const line=(d,width,stroke='currentColor')=>svg.append(svgNode('path',{d,fill:'none',stroke,'stroke-width':width,'stroke-dasharray':style==='later'?'5 5':'none'}));
+ for(const end of ends){
+  const d=narrow?'M'+w/2+' 0V'+h:'M0 '+h/2+' C'+w*.48+' '+h/2+' '+w*.52+' '+end+' '+w+' '+end;
+  line(d,style==='fixed'?4:2);
+  if(style==='fixed')line(d,1.5,'white');
+ }
+ const dot=(cx,cy)=>svg.append(svgNode('circle',{cx,cy,r:3.5,fill:'white',stroke:'currentColor','stroke-width':2}));
+ dot(narrow?w/2:0,narrow?0:h/2);
+ for(const end of ends)dot(narrow?w/2:w,end);
+}
+// 从未占用清单反查一条候选，仅改变焦点与所在页，核对状态保持不变。
+function clearTrace(){
+ document.querySelectorAll('.traced').forEach(el=>{el.classList.remove('traced');el.removeAttribute('tabindex');el.removeAttribute('aria-label')});
+ document.querySelectorAll('.highlight').forEach(el=>el.classList.remove('highlight'));
+ document.querySelectorAll('.traceNote').forEach(el=>el.remove());
+}
+function displayRow(item,owners){
+ const l=item.l,kind=item.kind,style=kind==='auto'?(item.chosen.length===1?'exact':'split'):kind;
+ const article=put($('matches'),'article','match '+style);article.dataset.id=l.id;
+ const left=put(article,'div','left'),top=put(left,'div','ledgerHead');
+ put(top,'b','code',l.id+(l.type==='reversal'?' · 冲正':''));put(top,'span','badge',labels[kind]);
+ const cash=put(left,'div','amount');
+ put(cash,'small','',l.cents<0?'−¥':'¥');cash.append(amount(l.cents));
+ const meta=put(left,'div','meta');put(meta,'span','',l.day);put(meta,'span','',l.ref?'交易号 '+l.ref:'无交易号');
+ const detail=put(left,'div','detail');put(detail,'span','','核对差额');put(detail,'b','',item.diff===null?'待核定':money(item.diff));
+ const bridge=put(article,'div','connector'),area=put(article,'div','right');
+ const groups=item.chosen?[item.chosen]:item.options;
+ function show(start=0){
+  if(area.childElementCount)clearTrace();
+  area.replaceChildren();
+  if(!groups.length){
+   const claimedBy=snapshot.all.filter(r=>r.locked&&item.all.some(g=>g.some(t=>r.chosen.includes(t)))).map(r=>r.l.id);
+   const msg=claimedBy.length?'对应入账已由 '+claimedBy.join('、')+' 锁定。':l.ref?'日期范围内未找到同号、同额、同类型的入账。':'日期范围内没有两笔无号入账能合计为 '+money(l.cents)+'。';
+   put(area,'p','empty',msg);
+  }
+  for(const [i,group] of groups.slice(start,start+6).entries()){
+   const block=put(area,'div','candidate'),stack=put(block,'div','stack');
+   const header=put(stack,'div','pairHead'),key=M.key(group);
+   const mark=group.length===1?(l.type==='reversal'?'冲正 ':'交易号 ')+l.ref:kind==='later'?'组合 '+(start+i<26?String.fromCharCode(65+start+i):start+i+1):'拆分入账';
+   put(header,'span','',mark);put(header,'span','',group.length===1?'整笔核对':'合计 '+money(sum(group)));
+   for(const r of group){
+    const entry=part(stack,r),delta=r.time-l.time;
+    if(Math.abs(r.cents)>=10000000){block.classList.add('big');entry.classList.add('large')}
+    const date=entry.querySelector('.date');
+    const tag=delta===0?'同日':delta>0?'晚'+delta+'天':'早'+(-delta)+'天';
+    put(date,'em','',tag);date.title=tag;
+   }
+   if(kind==='later'){
+    const shared=new Set();
+    for(const r of group)for(const id of owners.get(r.id))if(id!==l.id)shared.add(id);
+    if(shared.size){
+     const refs=[...shared];
+     const who=refs.slice(0,3).join('、')+(refs.length>3?' 等 '+refs.length+' 条账簿':'');
+     const warning=put(stack,'div','impact','与 '+who+' 争用入账，锁定后将重算对方候选。');
+     warning.title=refs.join('、');
+    }
+   }
+   const action=put(block,'div','choice');
+   if(kind==='later'){
+    const btn=button(action,'锁定这组',()=>tryChange(()=>{
+     change(M.lock(state,l.id,key),l.id+' 已锁定 '+key);
+     $('matches').querySelector('[data-id="'+l.id+'"] [data-release]').focus({preventScroll:true});
+    }),'lock');btn.dataset.pick=key;btn.setAttribute('aria-label',l.id+' 锁定这组 '+key);
+   }else if(kind==='fixed'){
+    const btn=button(action,'解除锁定',()=>tryChange(()=>{
+     change(M.unlock(state,l.id),l.id+' 已解除锁定');
+     const card=$('matches').querySelector('article[data-id="'+l.id+'"]');
+     (card.querySelector('[data-pick="'+key+'"]')||card.querySelector('button')||$('undo')).focus({preventScroll:true});
+    }),'unlock');
+    btn.dataset.release=l.id;btn.setAttribute('aria-label',l.id+' 解除锁定');
+   }else icon(put(action,'span','flex confirmed','金额相符'),'check');
+  }
+  if(groups.length>6){
+   const nav=put(area,'div','pagination');
+   function page(n){
+    show(n);const first=area.querySelector('button');first.focus();first.scrollIntoView({block:'center'});
+   }
+   button(nav,'上页',()=>page(start-6)).disabled=start===0;
+   put(nav,'span','',(start+1)+'–'+Math.min(start+6,groups.length)+' / '+groups.length+' 组');
+   button(nav,'下页',()=>page(start+6)).disabled=start+6>=groups.length;
+  }
+  redraw();
+ }
+ const redraw=()=>relation(item,style,bridge,area);
+ article.trace=(id,source)=>{
+  const i=groups.findIndex(g=>g.some(r=>r.id===id));
+  if(i<0)return;
+  show(Math.floor(i/6)*6);
+  const entry=area.querySelector('.part[data-id="'+id+'"]'),block=entry.closest('.candidate');
+  block.classList.add('traced');entry.classList.add('highlight');
+  const note=put(block,'div','traceNote');
+  const num=groups.filter(g=>g.some(r=>r.id===id)).length;
+  put(note,'span','',id+' 在 '+l.id+' 有 '+num+' 组候选'+(num>1?'，已定位首组':''));
+  const back=button(note,'返回清单',()=>{
+   clearTrace();source.focus({preventScroll:true});source.scrollIntoView({block:'center'});
+  });back.dataset.back=id;
+  block.tabIndex=-1;block.setAttribute('aria-label',note.firstChild.textContent);
+  block.focus({preventScroll:true});block.scrollIntoView({block:'center'});
+  redraw();
+ };
+ show();observer.observe(article);
+ article.refreshConnector=redraw;
+}
+const observer=new ResizeObserver(entries=>{for(const e of entries)if(e.target.isConnected)e.target.refreshConnector()});
+function render(){
+ observer.disconnect();
+ const {counts,free,all}=snapshot,n=all.length,matched=counts.auto+counts.fixed;
+ for(const [id,v] of Object.entries(counts)){
+  $(id).textContent=v;$(id).classList.toggle('zero',v===0);
+ }
+ $('loose').textContent=$('freeN').textContent=free.length;
+ const percent=n?Math.round(100*matched/n):0;
+ $('percent').textContent=percent+'%';$('arc').setAttribute('stroke-dasharray',percent+' 100');
+ $('progress').textContent='已核对 '+matched+' / '+n+' 笔';
+ $('numbers').textContent='账簿 '+n+' 条 · 入账 '+state.right.length+' 条';
+ $('days').value=state.days;$('undo').disabled=!past.length;$('redo').disabled=!future.length;
+ $('empty').disabled=$('export').disabled=!n&&!state.right.length;
+ for(const b of document.querySelectorAll('[data-scene]'))b.setAttribute('aria-pressed',String(Number(b.dataset.scene)===state.j));
+ const pending=all.filter(r=>r.kind==='later');
+ $('reason').textContent=!n?'请从「导入」添加模拟账簿，或选择上方样本。':
+  pending.some(r=>r.options.length===1)?'多条账簿争用同一笔入账。锁定一组后，其他账簿将重新查找可用组合。':
+  pending.length===1?pending[0].l.id+' 有 '+pending[0].options.length+' 组金额相符的候选。请核实入账依据后，锁定其中一组。':
+  pending.length?pending.length+' 条账簿有多组候选。请逐笔核对，未锁定的候选仍计入未占用入账。':
+  counts.open?'还有 '+counts.open+' 条账簿待查，请检查日期范围、交易号或其他账簿的锁定情况。':
+  free.length?'账簿已全部核对，差额均为 0.00 元。另有 '+free.length+' 条未占用入账，详见下表。':
+  '两侧流水已全部配对，各组核对差额均为 0.00 元。';
+ $('matches').replaceChildren();
+ if(!n)put($('matches'),'p','empty','暂无账簿记录');
+
+ $('unclaimed').replaceChildren();$('freeTotal').textContent=money(sum(free));
+ const owners=new Map(free.map(r=>[r.id,new Set()]));
+ for(const row of pending)for(const g of row.options)for(const r of g)owners.get(r.id).add(row.l.id);
+ for(const item of all)displayRow(item,owners);
+ for(const r of free){
+  const el=part($('unclaimed'),r),refs=[...owners.get(r.id)];
+  const ref=put(el,'span','ref',r.ref||'—'),rel=put(el,'span','linked'+(refs.length?'':' loose'),refs.length?'':'暂无候选');
+  const links=refs.length>3?put(rel,'details',''):rel;
+  if(links!==rel)put(links,'summary','',refs.length+' 条候选账簿');
+  for(const id of refs){
+   const link=button(links,id,()=>document.querySelector('article[data-id="'+id+'"]').trace(r.id,link));
+   link.dataset.trace=id;link.title='查看 '+r.id+' 在 '+id+' 的候选';
+   link.setAttribute('aria-label',link.title);
+  }
+  const value=el.querySelector('.value');el.insertBefore(ref,value);el.insertBefore(rel,value);
+ }
+ if(!free.length)put($('unclaimed'),'p','empty',state.right.length?'全部入账已有归属。':'暂无入账记录。');
+}
+for(const b of document.querySelectorAll('[data-scene]'))b.onclick=()=>{
+ const j=Number(b.dataset.scene);change(M.preset(leftCsv,rightCsv,j),'载入「'+scenes[j]+'」');
+};
+$('days').onchange=()=>tryChange(()=>change({...state,days:Number($('days').value)},'日期范围设为'+$('days').selectedOptions[0].textContent));
+$('undo').onclick=()=>restore(past,future,'已撤销 · ');
+$('redo').onclick=()=>restore(future,past,'已重做 · ');
+function save(name,csv){
+ const url=URL.createObjectURL(new Blob(['\uFEFF',csv.trimEnd()+'\r\n'],{type:'text/csv;charset=utf-8'}));
+ const a=put(document.body,'a','');a.href=url;a.download=name;a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+$('export').onclick=()=>{
+ save('statement-pair-review.csv',M.exportCsv(snapshot));
+ const what='已导出 '+snapshot.all.length+' 条账簿结果和 '+snapshot.free.length+' 条未占用入账';
+ message(what);note(what);
+};
+for(const btn of document.querySelectorAll('[data-dialog]'))btn.onclick=()=>{
+ $('msg').textContent='';
+ if(btn.dataset.dialog==='journal'){
+  $('log').replaceChildren();
+  for(const [time,text] of log){
+   const li=put($('log'),'li','');put(li,'time','',time);li.append(text);
+  }
+ }
+ if(btn.dataset.dialog==='importer')fileStatus('当前共 '+state.left.length+' 条账簿，'+state.right.length+' 条入账。');
+ $(btn.dataset.dialog).showModal();
+};
+for(const btn of document.querySelectorAll('[data-close]'))btn.onclick=()=>btn.closest('dialog').close();
+function fileStatus(s,bad=false){$('fileStatus').textContent=s;$('fileStatus').classList.toggle('bad',bad)}
+$('importer').onclose=()=>{readId++};
+$('empty').onclick=()=>{
+ change({j:-1,days:state.days,left:[],right:[],locks:{}},'已清空两侧，可撤销');
+ fileStatus('已清空，可依次导入两侧模拟数据。');
+};
+for(const b of document.querySelectorAll('[data-download]'))b.onclick=()=>{
+ const left=b.dataset.download==='L';save(left?'statement-pair-input.csv':'statement-pair-right.csv',left?leftCsv:rightCsv);
+};
+for(const btn of document.querySelectorAll('[data-file]')){
+ const side=btn.dataset.file,input=$('file'+side),key=side==='L'?'left':'right';
+ btn.onclick=()=>input.click();
+ input.onchange=async()=>{
+  const file=input.files[0];if(!file)return;
+  const at=revision,token=++readId;input.value='';
+  try{
+   if(file.size>40000)throw Error('文件超过 40,000 字节。请使用小型模拟表。');
+   const source=await file.text();
+   if(token!==readId)return;
+   if(revision!==at)throw Error('数据已变化，请重新选择文件。');
+   const merged=M.merge(state[key],source,side);
+   const info=(side==='L'?'账簿':'入账')+'新增 '+merged.added+' 行，跳过 '+merged.duplicate+' 行重复记录。';
+   if(merged.added)change({...state,[key]:merged.rows,j:-1},info);
+   else note(info);
+   fileStatus(info+'现有账簿 '+state.left.length+' 条，入账 '+state.right.length+' 条。');
+  }catch(e){fileStatus(e.message,true)}
+ };
+}
+note('载入「两组同额」');render();
+
+</script>
+</body></html>
